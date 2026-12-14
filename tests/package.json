@@ -1,0 +1,12 @@
+{
+  "name": "fluxdesk-test-only",
+  "private": true,
+  "version": "0.3.2",
+  "scripts": {
+    "test": "node ui.cjs && node queue.cjs && node advanced-ui.cjs && node design.cjs 1 && node atlas-links.cjs && node dropdowns.cjs && node window-bridge.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

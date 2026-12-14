@@ -1,0 +1,75 @@
+/* Bound the trigger independently of the longest category, queue or host. */
+dialog .fd-field select, dialog select.at-filter {
+  min-inline-size:0;
+  max-inline-size:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+dialog select:enabled { cursor:pointer }
+.fd-dialog[lang=fa] .fd-field select[dir=ltr] {
+  background-position:calc(100% - 18px) center,calc(100% - 13px) center;
+}
+
+/* Absolute child of the owning top-layer dialog, not of a scrolling field.
+   Width and available height are measured on open, resize and scroll. */
+.fd-picker {
+  position:absolute;
+  z-index:50;
+  box-sizing:border-box;
+  margin:0;
+  padding:4px;
+  overflow:hidden auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--outline) transparent;
+  border-radius:17px;
+  border:1px solid var(--line);
+  background:var(--surface-high);
+  color:var(--text);
+  box-shadow:var(--shadow);
+  text-align:start;
+  font:510 13.5px/1.5 var(--font);
+}
+.fd-picker [role=option] {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:36px;
+  padding:7px 10px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.fd-picker bdi {
+  flex:1;
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.fd-picker[dir=rtl] bdi { text-align:right }
+.fd-picker[dir=ltr] bdi { text-align:left }
+.fd-picker [aria-disabled=true] { color:var(--disabled); cursor:default }
+.fd-picker [aria-selected=true] {
+  background:var(--primary-container);
+  color:var(--on-primary-container);
+  font-weight:690;
+}
+.fd-picker [aria-selected=true]::after {
+  content:'';
+  flex:none;
+  width:6px;
+  height:11px;
+  margin-inline:3px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.fd-picker [aria-selected=false]:not([aria-disabled]):hover { background:var(--hover) }
+.fd-picker .is-active { outline:2px solid var(--primary); outline-offset:-2px }
+@media (forced-colors:active) {
+  .fd-picker { border-color:CanvasText }
+  .fd-picker .is-active { outline-color:Highlight }
+  .fd-picker [aria-selected=true] { color:HighlightText; background:Highlight; forced-color-adjust:none }
+}
+/* Long user-named queues must wrap instead of widening command menus. */
+.popup-menu .menu-label { min-inline-size:0; white-space:normal; overflow-wrap:anywhere }

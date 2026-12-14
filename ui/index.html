@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>FluxDesk</title>
+    <link rel="icon" href="assets/flux.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="dialogs.css">
+    <link rel="stylesheet" href="expressive.css">
+    <link rel="stylesheet" href="dropdowns.css">
+    <script defer src="dropdowns.js"></script>
+    <link rel="stylesheet" href="windows.css">
+    <script defer src="telemetry.js"></script>
+    <script defer src="windows.js"></script>
+    <script defer src="dialogs.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-shell" dir="ltr">
+      <header class="app-header">
+        <div class="titlebar">
+          <div class="brand" dir="ltr">
+            <img src="assets/flux.svg" class="brand-mark" alt="" draggable="false">
+            <span class="brand-name">FluxDesk</span>
+          </div>
+          <span id="preview-badge" class="preview-badge" role="status" hidden></span>
+          <label class="header-search">
+            <span class="mi" aria-hidden="true">search</span>
+            <input id="search" type="search" dir="auto" autocomplete="off" spellcheck="false" aria-keyshortcuts="Control+F" placeholder="جست‌وجو در دانلودها" aria-label="جست‌وجو در دانلودها">
+            <kbd dir="ltr">Ctrl F</kbd>
+          </label>
+          <div class="window-actions">
+            <button class="icon-button" data-action="language" aria-label="English" title="English"><span class="mi" aria-hidden="true">language</span></button>
+            <button class="icon-button" data-action="theme" aria-label="ظاهر روشن" title="ظاهر روشن"><span class="mi" aria-hidden="true">light_mode</span></button>
+          </div>
+        </div>
+        <nav id="menubar" class="menubar" aria-label="منو" role="menubar"></nav>
+        <div id="toolbar" class="toolbar" role="toolbar" aria-label="ابزار دانلود"></div>
+      </header>
+      <main class="workspace">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-head">
+            <strong id="sidebar-heading" dir="auto">گروه‌ها</strong>
+            <button data-action="toggleSidebar" class="icon-button" title="پنهان کردن گروه‌ها" aria-label="پنهان کردن گروه‌ها"><span class="mi" aria-hidden="true">close</span></button>
+          </div>
+          <div class="tree" id="tree" aria-labelledby="sidebar-heading" role="tree"></div>
+        </aside>
+        <div class="splitter" tabindex="0" role="separator" aria-orientation="vertical" aria-controls="sidebar" aria-label="پهنای گروه‌ها" aria-valuemin="160" aria-valuemax="460" aria-valuenow="240"></div>
+        <section class="downloads" aria-label="دانلودها">
+          <div class="table-scroll">
+            <table class="download-table" role="grid" aria-multiselectable="true" aria-label="فهرست دانلودها" tabindex="0" id="downloads-table">
+              <colgroup></colgroup>
+              <thead><tr></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <section class="empty-state" id="empty-state" hidden>
+            <img src="assets/empty.svg" class="empty-art" alt="" draggable="false">
+            <h2 dir="auto"></h2>
+            <p dir="auto"></p>
+            <button class="btn primary" data-action="add"></button>
+          </section>
+          <div class="drop-overlay" id="drop-overlay" hidden>
+            <span class="mi" aria-hidden="true">move_to_inbox</span>
+            <span dir="auto"></span>
+          </div>
+        </section>
+      </main>
+      <footer class="statusbar" id="statusbar"></footer>
+    </div>
+    <div id="menu-layer" dir="ltr"></div>
+    <div id="toast-layer" role="status" aria-live="polite" aria-atomic="false"></div>
+    <dialog id="shell-config" class="shell-config" aria-labelledby="config-title"></dialog>
+    <noscript>FluxDesk به جاوااسکریپت نیاز دارد. JavaScript is required.</noscript>
+  </body>
+</html>

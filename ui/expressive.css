@@ -1,0 +1,558 @@
+/* FluxDesk • Expressive desktop layer.
+   Semantic roles belong to theme.css. The mint default keeps the product
+   identity; the other three palettes trade accent + neutral surface tones.
+   Status colors are independent: a theme change must not relabel an error. */
+:root {
+  --fd-mint: #a9ffe2;
+  --fd-iris: #d5bdff;
+  --fd-sky: #a8d9ff;
+  --fd-rose: #ffbad7;
+  --fd-move: cubic-bezier(.21, 1.3, .34, 1);
+  --fd-settle: cubic-bezier(.2, .92, .35, 1);
+  --fd-fade: cubic-bezier(.2, 0, 0, 1);
+  --fd-state: 155ms var(--fd-fade);
+  --fd-quick: 300ms var(--fd-move);
+  --fd-panel: 345ms var(--fd-settle);
+}
+:root[data-theme=light] {
+  --fd-mint: #006b55;
+  --fd-iris: #64409a;
+  --fd-sky: #065e90;
+  --fd-rose: #93355e;
+}
+:root[data-accent=iris] {
+  --primary: var(--fd-iris);
+  --on-primary: #351656;
+  --primary-container: #503277;
+  --on-primary-container: #f3e6ff;
+  --secondary: #a6f0d6;
+  --on-secondary: #06372d;
+  --secondary-container: #184f43;
+  --on-secondary-container: #bcffe9;
+  --bg: #121017;
+  --surface-dim: #16141a;
+  --surface-low: #1b1921;
+  --surface: #201e26;
+  --surface-high: #292630;
+  --surface-highest: #35313e;
+  --muted: #c9bfd2;
+  --outline: #998da8;
+  --line: #413a4d;
+  --row-selected: #382c4a;
+  --row-border: #332e3a;
+}
+:root[data-theme=light][data-accent=iris] {
+  --on-primary: #fff;
+  --primary-container: #eadcff;
+  --on-primary-container: #2d1250;
+  --secondary: #006650;
+  --on-secondary: #fff;
+  --secondary-container: #b2f6df;
+  --on-secondary-container: #00382a;
+  --bg: #f0ebf7;
+  --surface-dim: #ede8f5;
+  --surface-low: #f9f5fd;
+  --surface: #fffbff;
+  --surface-high: #eee8f6;
+  --surface-highest: #e8e1f0;
+  --muted: #524961;
+  --outline: #786987;
+  --line: #d9cee2;
+  --row-selected: #efe5ff;
+  --row-border: #eee7f2;
+}
+:root[data-accent=sky] {
+  --primary: var(--fd-sky);
+  --on-primary: #003351;
+  --primary-container: #144b6d;
+  --on-primary-container: #d9f0ff;
+  --tertiary: #a2f2d6;
+  --on-tertiary: #092e25;
+  --bg: #0c131a;
+  --surface-dim: #121820;
+  --surface-low: #141d25;
+  --surface: #1a222b;
+  --surface-high: #1e2934;
+  --surface-highest: #293541;
+  --muted: #b8c8d8;
+  --outline: #8f9ba9;
+  --line: #364555;
+  --row-selected: #1c354d;
+  --row-border: #283441;
+}
+:root[data-theme=light][data-accent=sky] {
+  --on-primary: #fff;
+  --primary-container: #cbe8ff;
+  --on-primary-container: #002942;
+  --tertiary: #00684f;
+  --on-tertiary: #fff;
+  --bg: #e9f2fa;
+  --surface-dim: #dee7ef;
+  --surface-low: #f2f8fe;
+  --surface: #fbfdff;
+  --surface-high: #e4eff7;
+  --surface-highest: #d9e5f1;
+  --muted: #3e5367;
+  --outline: #66798b;
+  --line: #c6d3e1;
+  --row-selected: #d5edff;
+  --row-border: #dce9f2;
+}
+:root[data-accent=rose] {
+  --primary: var(--fd-rose);
+  --on-primary: #571036;
+  --primary-container: #702748;
+  --on-primary-container: #ffe4f0;
+  --secondary: #c4d0ff;
+  --on-secondary: #1c2a58;
+  --secondary-container: #373e68;
+  --on-secondary-container: #e2e7ff;
+  --pink: #f4baf8;
+  --bg: #181115;
+  --surface-dim: #1f1318;
+  --surface-low: #211a1f;
+  --surface: #271e23;
+  --surface-high: #30262d;
+  --surface-highest: #3d3038;
+  --muted: #d0bec8;
+  --outline: #a88d9d;
+  --line: #503c45;
+  --row-selected: #472838;
+  --row-border: #372c31;
+}
+:root[data-theme=light][data-accent=rose] {
+  --on-primary: #fff;
+  --primary-container: #ffdaea;
+  --on-primary-container: #4f082e;
+  --secondary: #495590;
+  --on-secondary: #fff;
+  --secondary-container: #e1e6ff;
+  --on-secondary-container: #142153;
+  --pink: #803b87;
+  --bg: #f8ecf1;
+  --surface-dim: #f0e3e9;
+  --surface-low: #fff4f9;
+  --surface: #fffbfd;
+  --surface-high: #f6e9f0;
+  --surface-highest: #ebdfe7;
+  --muted: #62515b;
+  --outline: #866877;
+  --line: #dfcad5;
+  --row-selected: #ffe5ef;
+  --row-border: #f3e4e9;
+}
+
+/* Motion: dimension/shape changes may overshoot briefly. Changes in color,
+   opacity and measured transfer data settle monotonically. No ambient loop. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --fd-move: linear(0, .054 5%, .203 11%, .534 20%, .824 30%, .988 40%, 1.045 52%, 1.025 67%, .999 88%, 1);
+    --fd-settle: linear(0, .037 4%, .222 11%, .561 21%, .811 33%, .948 49%, .991 68%, 1);
+    --spring: var(--fd-move);
+  }
+}
+@media (forced-colors: none) {
+  .brand-name { font-weight: 765; font-variation-settings: "ROND" 70, "opsz" 25 }
+  .toolbar { --tool-inner: 8px; --tool-radius: min(28px, calc(var(--tool-height) * .41)) }
+  .toolbar .tool.primary { border-radius: calc(var(--tool-height) * .5) }
+  .toolbar .tool:not(.primary):not(:disabled):is(:hover,:focus-visible) {
+    background-color: color-mix(in srgb, var(--tool-color, var(--primary)) 10%, var(--surface-high));
+  }
+  .toolbar .tool:not(.primary):not(:disabled):is(:hover,:focus-visible)::before { opacity: .03 }
+  .toolbar :is(.tool,.tool-arrow):not(:disabled):active { border-radius: 13px; transform: scale(.967) }
+  .header-search:focus-within { border-radius: 15px; box-shadow: inset 0 0 0 1px var(--primary) }
+  .menu-item[aria-checked=true]:not(.danger) { color: var(--primary) }
+  .menu-item:not(:disabled):active { border-radius: 18px; background: var(--pressed) }
+  .tree-item.active { border-radius: 999px }
+  .tree-item.active:active { border-radius: 14px }
+  .tree-item.active .tree-count { min-width: 22px; border-radius: 11px }
+  .tree-item:not(.active):is(:hover,:focus-visible) .tree-count { color: var(--text); background: var(--surface-highest) }
+  .job-row.selected .file-icon { background: color-mix(in srgb, var(--cat) 13%, var(--surface-low)) }
+  .job-row[data-status=downloading] td[data-column=speed] { color: var(--primary); font-weight: 650 }
+  .job-row[data-status=error] .status-pill { border-radius: 8px }
+  .job-row[data-status=queued] .status-pill { border-radius: 11px }
+  .job-row[data-status=paused] .status-pill { border-radius: 8px }
+  .status-pill[data-status=completed] { background: color-mix(in srgb, var(--success) 9%, var(--surface)) }
+  .status-pill[data-status=error] { background: color-mix(in srgb, var(--error) 9%, var(--surface)) }
+  .status-pill[data-status=queued] { background: color-mix(in srgb, var(--secondary) 9%, var(--surface)) }
+  .status-speed { font-size: 13px; font-weight: 705 }
+  .fd-head h2 { font-weight: 705 }
+  .fd-dialog .fd-head .fd-x:not(:disabled):hover { background-color: var(--error-container); color: var(--on-error-container) }
+  .fd-field:focus-within :is(input,select,textarea) { background-color: var(--surface) }
+  .fd-field:focus-within > span { font-weight: 685 }
+  .fd-tabs [role=tab][aria-selected=false]:active { border-radius: 17px; background-color: var(--pressed) }
+  .fd-tabs [role=tab][aria-selected=true]:active { border-radius: 12px }
+  .fd-dialog .fd-footer :is(.fd-button.primary,.fd-button.tonal):active { border-radius: 10px }
+  .fd-complete .fd-badge { background: var(--success); color: var(--bg); border-radius: 35% 50% }
+  .fd-confirm .fd-badge, .fd-add .fd-badge { background: var(--primary); color: var(--on-primary); border-radius: 50% 35% }
+  .fd-queue-row[aria-pressed=true] { border-radius: 22px }
+  .fd-queue-row:not(:disabled):active { border-radius: 9px }
+  .fd-dialog .fd-tabs { border-radius: 24px }
+  .fd-dialog .fd-tabs :focus-visible, .fd-dialog .fd-review-list :focus-visible { outline-offset: -2px }
+
+  /* Booleans that persist in Preferences get switch styling. Leave ordinary
+     multi-select controls, permissions and disabled integration checks intact. */
+  .fd-settings .fd-check input.fd-switch[type=checkbox] {
+    appearance: none;
+    display: inline-grid;
+    flex: none;
+    width: 40px;
+    height: 24px;
+    place-content: center start;
+    border: 2px solid var(--outline);
+    background: var(--surface-highest);
+    border-radius: 18px;
+    padding: 0 4px;
+  }
+  .fd-settings .fd-check input.fd-switch[type=checkbox]::before {
+    content: "";
+    position: static;
+    display: block;
+    width: 13px;
+    height: 13px;
+    background: var(--muted);
+    border: none;
+    border-radius: 50%;
+    opacity: 1;
+    transform: none;
+  }
+  .fd-settings .fd-check input.fd-switch[type=checkbox]:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .fd-settings .fd-check input.fd-switch[type=checkbox]:checked::before {
+    background: var(--on-primary);
+    transform: translateX(var(--fd-slide, 15px)) scale(1.23);
+  }
+  .fd-settings .fd-check input.fd-switch[type=checkbox]:disabled { opacity: .56 }
+  .fd-settings[dir=rtl] { --fd-slide: -15px }
+}
+.fd-settings [data-accent-picker] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding-block: 1px;
+}
+.fd-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  background-color: var(--surface-low);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 590;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.fd-swatch:first-child { border-start-start-radius: 24px; border-end-start-radius: 24px }
+.fd-swatch:last-child { border-start-end-radius: 24px; border-end-end-radius: 24px }
+.fd-swatch[data-tone=mint] { --tone: var(--fd-mint) }
+.fd-swatch[data-tone=iris] { --tone: var(--fd-iris) }
+.fd-swatch[data-tone=sky] { --tone: var(--fd-sky) }
+.fd-swatch[data-tone=rose] { --tone: var(--fd-rose) }
+.fd-swatch:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px }
+@media (forced-colors:none) {
+  .fd-swatch:hover { background-color: var(--surface-highest); color: var(--text) }
+  .fd-swatch:has(:checked) {
+    color: var(--text);
+    font-weight: 710;
+    border-radius: 24px;
+    border-color: color-mix(in srgb, var(--tone) 56%, var(--surface));
+    background-color: color-mix(in srgb, var(--tone) 12%, var(--surface-low));
+  }
+  .fd-swatch input[type=radio] { background: var(--tone); border: 0; width: 20px; height: 20px; outline: 0 }
+  .fd-swatch input[type=radio]::before {
+    width: 11px; height: 6px;
+    background: none;
+    border-radius: 0;
+    border: solid var(--surface-low);
+    border-width: 0 0 2px 2px;
+    opacity: 0;
+    transform: rotate(-45deg) translateY(-1px) scale(.4);
+  }
+  .fd-swatch input[type=radio]:checked::before { opacity: 1; transform: rotate(-45deg) translateY(-1px) scale(1) }
+}
+@media (max-width: 470px) {
+  .fd-settings [data-accent-picker] { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .fd-swatch { border-radius: 22px }
+}
+
+/* Status body retains the six IDM rows on one side; the adjacent chart uses
+   the previously empty portion of the summary instead of a new dashboard. */
+.fd-progress { --fd-signal: var(--primary) }
+.fd-progress[data-state=paused], .fd-progress[data-state=retrying] { --fd-signal: var(--warning) }
+.fd-progress[data-state=connecting] { --fd-signal: var(--tertiary) }
+.fd-progress[data-state=queued], .fd-progress[data-state=verifying] { --fd-signal: var(--secondary) }
+.fd-progress[data-state=completed] { --fd-signal: var(--success) }
+.fd-progress[data-state=error] { --fd-signal: var(--error) }
+.fd-progress[data-state=cancelled] { --fd-signal: var(--muted) }
+.fd-progress .fd-badge {
+  color: var(--fd-signal);
+  background: color-mix(in srgb, var(--fd-signal) 14%, var(--surface-low));
+}
+.fd-progress[data-state=downloading] .fd-badge { border-radius: 17px 25px }
+.fd-progress:is([data-state=paused],[data-state=error]) .fd-badge { border-radius: 12px }
+.fd-progress[data-state=completed] .fd-badge { border-radius: 50% }
+.fd-progress .fd-kv [data-out=status], .fd-progress .fd-kv [data-out=rate],
+.fd-progress .fd-track strong { color: var(--fd-signal) }
+.fd-stream-summary { display: grid; grid-template-columns: minmax(0,1.23fr) minmax(0,1fr); gap: 5px; min-width: 0 }
+.fd-progress .fd-stream-summary .fd-kv {
+  min-width: 0;
+  column-gap: 12px;
+  grid-template-columns: minmax(105px, 36%) minmax(0, 1fr);
+  padding-inline: 15px;
+  border-radius: 20px;
+  border-start-end-radius: 7px;
+  border-end-end-radius: 7px;
+}
+.fd-progress .fd-stream-summary .fd-kv dt { font-size: 12.5px; line-height: 1.45 }
+.fd-progress .fd-stream-summary .fd-kv dd { font-size: 13.5px }
+.fd-signal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 165px;
+  border-radius: 20px;
+  border-start-start-radius: 7px;
+  border-end-start-radius: 7px;
+  overflow: hidden;
+  padding: 12px 16px;
+  gap: 4px;
+  background: color-mix(in srgb, var(--fd-signal) 6%, var(--surface-low));
+  color: var(--fd-signal);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.fd-signal-top, .fd-signal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  color: var(--muted);
+  font-weight: 560;
+  min-height: 19px;
+}
+.fd-signal-title { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 640; color: var(--text) }
+.fd-signal-title::before { content:""; width: 8px; height: 8px; display: block; border-radius: 50%; background: var(--fd-signal) }
+.fd-observed-span { font-size: 11.5px }
+.fd-signal-rate {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 625;
+  line-height: 1.1;
+  padding: 0;
+  user-select: text;
+}
+.fd-dialog[dir=rtl] .fd-signal-rate { justify-content: flex-end }
+.fd-signal-rate strong { font-size: clamp(28px, 3.7vh, 38px); letter-spacing: -.045em; font-weight: 720; font-variation-settings: "ROND" 75 }
+.fd-signal-plot {
+  display: block;
+  position: relative;
+  flex: 1 1 auto;
+  padding: 0;
+  min-height: 54px;
+  margin: 0 1px;
+  border-radius: 7px;
+  color: inherit;
+  touch-action: pan-y;
+}
+.fd-signal-plot[tabindex="0"] { cursor: crosshair }
+.fd-signal-plot:focus-visible { outline: 2px solid var(--fd-signal); outline-offset: 1px }
+.fd-signal-plot svg, .fd-spark svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fd-trace-grid, .fd-trace-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.fd-trace-grid { stroke-width: 1px; stroke-dasharray: 1px 5px; opacity: .32 }
+.fd-trace-line { stroke-width: 2.5px }
+.fd-signal-marker {
+  display: block;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
+  pointer-events: none;
+}
+.fd-signal-plot .fd-probe {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 3px var(--surface-low);
+  transition: none;
+}
+.fd-signal-meta bdi { flex: none; color: var(--text); font-size: 12px; font-weight: 680; user-select: text }
+.fd-signal.examining .fd-signal-meta { color: var(--fd-signal) }
+.fd-signal.examining .fd-signal-meta bdi { color: inherit }
+.fd-signal.examining .fd-signal-marker:not(.fd-probe) { opacity: .5 }
+.fd-plot-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center }
+.fd-announce { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap }
+.fd-spark { position: relative; flex: 0 1 112px; min-width: 55px; height: 23px; color: var(--primary) }
+.fd-spark .fd-trace-line { stroke-width: 1.7px }
+.fd-progress .fd-body > .fd-track { min-height: 27px; gap: 14px }
+.fd-progress .fd-body > .fd-track progress {
+  height: 9px;
+  appearance: none;
+  border-radius: 9px;
+  background-color: var(--surface-highest);
+  accent-color: var(--fd-signal);
+}
+.fd-progress .fd-body > .fd-track progress::-webkit-progress-value { background-color: var(--fd-signal) }
+.fd-progress .fd-body > .fd-track strong { min-width: 56px; text-align: end }
+.fd-progress .fd-segment-head { display: flex; gap: 8px; justify-content: space-between; align-items: center }
+.fd-progress .fd-segment-head .fd-mini { color: var(--text); text-align: start; font-size: 13.5px; font-weight: 650 }
+.fd-progress .fd-connections { color: var(--secondary); font-size: 12px; font-weight: 640 }
+.fd-progress .fd-segments {
+  display: flex;
+  direction: ltr;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.fd-progress .fd-segments progress {
+  appearance: none;
+  display: block;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 8px;
+  background: var(--surface-highest);
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  accent-color: var(--secondary);
+}
+.fd-segments progress::-webkit-progress-bar { background: var(--surface-highest) }
+.fd-progress .fd-segments progress::-webkit-progress-value { border-radius: 4px; background: var(--secondary) }
+.fd-progress .fd-segments progress:is([data-status=completed],[data-status=done],[data-status=verified])::-webkit-progress-value { background: var(--success) }
+.fd-progress .fd-segments progress:is([data-status=error],[data-status=retry],[data-status=retrying])::-webkit-progress-value { background: var(--warning) }
+.fd-progress .fd-breakdown .fd-table-wrap {
+  max-block-size: clamp(140px, calc(100dvh - 585px), 175px);
+  border: 0;
+  background: var(--surface-low);
+  border-radius: 16px;
+  scroll-padding-block-start: 36px;
+}
+.fd-breakdown .fd-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-highest);
+}
+.fd-breakdown .fd-table :is(th,td) { padding: 7px 13px; font-size: 12.5px; font-weight: 560 }
+.fd-breakdown .fd-table td:first-child { width: 46px; text-align: center; color: var(--secondary); font-weight: 685 }
+.fd-breakdown .fd-table td[dir=ltr] { unicode-bidi: isolate; white-space: nowrap }
+.fd-breakdown .fd-table tr:hover td { background: var(--surface-high) }
+.fd-breakdown .fd-table tr:is([data-status=error],[data-status=retry],[data-status=retrying]) td:last-child { color: var(--warning) }
+.fd-breakdown .fd-table tr:is([data-status=done],[data-status=completed],[data-status=verified]) td:last-child { color: var(--success) }
+.fd-breakdown .fd-table th:first-child { text-align: center }
+.fd-breakdown .fd-table th { color: var(--muted); font-weight: 655 }
+.fd-dialog .fd-body [data-out=sha256], .job-row [data-column=sha256] {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 12px;
+  user-select: text;
+}
+@media (max-width: 760px) {
+  .fd-spark { display: none }
+  .fd-stream-summary { grid-template-columns: 1fr }
+  .fd-progress .fd-stream-summary .fd-kv, .fd-signal { border-radius: 18px }
+  .fd-signal { min-height: 145px }
+}
+@media (max-height: 735px) {
+  .fd-progress .fd-body { gap: 10px }
+  .fd-progress .fd-body > .fd-tabpanel { min-height: 0; gap: 8px }
+  .fd-progress .fd-stream-summary .fd-kv { row-gap: 3px; padding-block: 11px }
+  .fd-signal { min-height: 145px; padding-block: 10px; gap: 2px }
+  .fd-signal-rate strong { font-size: 28px }
+  .fd-progress .fd-breakdown { gap: 6px }
+  .fd-progress .fd-breakdown .fd-table-wrap { max-block-size: clamp(93px, calc(100dvh - 525px), 155px) }
+  .fd-breakdown .fd-table :is(th,td) { padding-block: 5px }
+}
+@media (max-height: 610px) {
+  .fd-progress .fd-head { padding-block: 9px }
+  .fd-progress .fd-body { padding-block-end: 10px; gap: 8px }
+  .fd-progress .fd-body > .fd-tabpanel { gap: 5px }
+  .fd-progress .fd-tabs [role=tab] { height: 33px }
+  .fd-progress .fd-breakdown .fd-table-wrap { max-block-size: 92px }
+  .fd-progress .fd-stream-summary .fd-kv { row-gap: 1px; padding-block: 8px }
+  .fd-progress .fd-stream-summary .fd-kv dd { font-size: 13px }
+  .fd-signal { min-height: 135px; padding-block: 8px }
+  .fd-signal-plot { min-height: 45px }
+}
+
+/* The only stream motions are caused by user input or observed state changes.
+   Unitless speed points and progress values never receive spring overshoot. */
+@media (prefers-reduced-motion:no-preference) {
+  .app-header .toolbar :is(.tool,.tool-arrow) {
+    transition: border-radius var(--fd-quick), transform var(--fd-quick), background-color var(--fd-state), color var(--fd-state);
+  }
+  .toolbar :is(.tool,.tool-arrow):not(:disabled):active { transition-duration: 92ms }
+  .toolbar :is(.tool,.tool-split):has(+ .tool:not(:disabled):active) { border-top-right-radius: 14px; border-bottom-right-radius: 14px }
+  .toolbar .tool:not(:disabled):active + :is(.tool,.tool-split) { border-top-left-radius: 14px; border-bottom-left-radius: 14px }
+  .header-search { transition: border-radius var(--fd-quick), background-color var(--fd-state), border-color var(--fd-state), box-shadow var(--fd-state) }
+  .menu-item, .fd-swatch, .fd-queue-row, .fd-review-entry, .fd-dialog .fd-field :is(input,textarea,select),
+  .fd-settings .fd-check input[type=checkbox], .fd-progress .fd-badge {
+    transition: border-radius var(--fd-quick), background-color var(--fd-state), color var(--fd-state), border-color var(--fd-state), box-shadow var(--fd-state);
+  }
+  .tree-item .tree-count, .fd-track strong, .fd-kv [data-out=status], .fd-kv [data-out=rate],
+  .fd-signal, .fd-signal-title::before, .fd-signal-meta, .fd-signal-meta bdi {
+    transition: color var(--fd-state), background-color var(--fd-state);
+  }
+  .fd-dialog[open] { animation: fd-entry var(--fd-panel) both, fd-opacity 165ms var(--fd-fade) both }
+  .fd-dialog[open] .fd-badge { animation: fd-mark-in 355ms var(--fd-move) backwards }
+  .fd-dialog[open] .fd-breakdown:not([hidden]), .fd-dialog[open] details[open] > :not(summary) {
+    animation: fd-spread 260ms var(--fd-settle) both;
+  }
+  .fd-dialog[open] .fd-inline-error:not(:empty), .toast, .fd-alert:not([hidden]) { animation: fd-toast 235ms var(--fd-settle) both }
+  .popup-menu { animation: fd-menu-in 235ms var(--fd-settle) both }
+  .fd-signal .fd-trace-line, .fd-signal .fd-trace-fill { transition: d 250ms linear }
+  .fd-signal-marker:not(.fd-probe) { transition: top 250ms linear, background-color var(--fd-state) }
+  .fd-signal.examining :is(.fd-trace-line,.fd-trace-fill,.fd-signal-marker) { transition: none }
+  .fd-live .fd-segments progress::-webkit-progress-value, .fd-live .fd-body > .fd-track progress::-webkit-progress-value {
+    transition: width 360ms var(--fd-fade), background-color var(--fd-state);
+  }
+  .mini-progress i { transition: width 370ms var(--fd-fade), background-color var(--fd-state) }
+  .empty-state .empty-art { animation: fd-mark-in 420ms var(--fd-move) both }
+  .job-row[data-status=completed] .status-pill .mi { animation: fd-check-in 280ms var(--fd-move) }
+}
+@keyframes fd-entry { from { transform: translateY(15px) scale(.969) } to { transform: none } }
+@keyframes fd-opacity { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fd-mark-in { from { transform: rotate(-7deg) scale(.83) } to { transform: none } }
+@keyframes fd-spread { from { transform: translateY(-6px); opacity: .2 } to { transform: none; opacity: 1 } }
+@keyframes fd-menu-in { from { transform: translateY(-4px) scale(.97); opacity: .32 } to { transform: none; opacity: 1 } }
+@keyframes fd-toast { from { transform: translateY(7px); opacity: .15 } to { transform: none; opacity: 1 } }
+@keyframes fd-check-in { from { transform: scale(.5); opacity: .48 } to { transform: none; opacity: 1 } }
+@media (prefers-reduced-motion:reduce) {
+  :is(.btn,.tool,.tool-arrow,.icon-button,.fd-badge,.fd-swatch):not(:disabled):is(:hover,:active),
+  .toolbar .tool:not(:disabled):hover .mi { transform: none !important }
+  .fd-signal *, .fd-spark *, .fd-segments *, .fd-dialog::backdrop { animation: none !important; transition: none !important }
+}
+@media (forced-colors:active) {
+  .fd-signal, .fd-swatch, .fd-segments progress, .fd-progress .fd-body > .fd-track progress { border: 1px solid CanvasText }
+  .fd-progress .fd-segments progress, .fd-progress .fd-body > .fd-track progress { appearance: auto; forced-color-adjust: auto }
+  .fd-trace-line, .fd-trace-grid { stroke: CanvasText; forced-color-adjust: none }
+  .fd-trace-grid { opacity: .22 }
+  .fd-trace-fill { display: none }
+  .fd-signal-marker, .fd-signal-title::before { forced-color-adjust: none; background: CanvasText; box-shadow: none }
+  .fd-swatch:has(:checked), .fd-signal-plot:focus-visible { outline: 2px solid Highlight; outline-offset: -3px }
+}

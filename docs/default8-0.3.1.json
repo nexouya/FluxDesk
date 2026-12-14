@@ -1,0 +1,147 @@
+{
+  "version": "0.3.1",
+  "host": "Linux localhost",
+  "freshConfig": 8,
+  "fixture": {
+    "fixture": {
+      "mib": 32,
+      "msPer64KiB": 10
+    },
+    "sha256": "a93d883f019af9000ebe7df0fb7869ef052f32059d0ed674b49c3a1a34745bae",
+    "summary": {
+      "freshDefault": {
+        "measured": 4,
+        "mibSecondMedian": 39.41203459704576,
+        "mibSecondMin": 33.908307532590435,
+        "mibSecondMax": 41.12574409210405,
+        "secondsMedian": 0.813221424,
+        "peakRequestsMedian": 8.0,
+        "getCountMedian": 9.0,
+        "connectionsMedian": 8.0
+      }
+    },
+    "runsIncludingWarmup": {
+      "freshDefault": [
+        {
+          "bytes": 33554432,
+          "configuredCap": 8,
+          "engine": "0.3.1",
+          "mibSecond": 34.902617019383825,
+          "peakPolledWorkers": 8,
+          "retries": 0,
+          "seconds": 0.916836694,
+          "sha256": "a93d883f019af9000ebe7df0fb7869ef052f32059d0ed674b49c3a1a34745bae",
+          "peakRequests": 8,
+          "getCount": 9,
+          "sockets": 8,
+          "responses206": 9,
+          "serverBytes": 33554432,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "bytes": 33554432,
+          "configuredCap": 8,
+          "engine": "0.3.1",
+          "mibSecond": 40.97972634202332,
+          "peakPolledWorkers": 8,
+          "retries": 0,
+          "seconds": 0.780873931,
+          "sha256": "a93d883f019af9000ebe7df0fb7869ef052f32059d0ed674b49c3a1a34745bae",
+          "peakRequests": 8,
+          "getCount": 9,
+          "sockets": 8,
+          "responses206": 9,
+          "serverBytes": 33554432,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "bytes": 33554432,
+          "configuredCap": 8,
+          "engine": "0.3.1",
+          "mibSecond": 33.908307532590435,
+          "peakPolledWorkers": 8,
+          "retries": 0,
+          "seconds": 0.943721534,
+          "sha256": "a93d883f019af9000ebe7df0fb7869ef052f32059d0ed674b49c3a1a34745bae",
+          "peakRequests": 8,
+          "getCount": 9,
+          "sockets": 8,
+          "responses206": 9,
+          "serverBytes": 33554432,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "bytes": 33554432,
+          "configuredCap": 8,
+          "engine": "0.3.1",
+          "mibSecond": 41.12574409210405,
+          "peakPolledWorkers": 8,
+          "retries": 0,
+          "seconds": 0.778101423,
+          "sha256": "a93d883f019af9000ebe7df0fb7869ef052f32059d0ed674b49c3a1a34745bae",
+          "peakRequests": 8,
+          "getCount": 9,
+          "sockets": 8,
+          "responses206": 9,
+          "serverBytes": 33554432,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "bytes": 33554432,
+          "configuredCap": 8,
+          "engine": "0.3.1",
+          "mibSecond": 37.8443428520682,
+          "peakPolledWorkers": 8,
+          "retries": 0,
+          "seconds": 0.845568917,
+          "sha256": "a93d883f019af9000ebe7df0fb7869ef052f32059d0ed674b49c3a1a34745bae",
+          "peakRequests": 8,
+          "getCount": 9,
+          "sockets": 8,
+          "responses206": 9,
+          "serverBytes": 33554432,
+          "round": 4,
+          "order": 1
+        }
+      ]
+    }
+  },
+  "driverSha256": "734dbbb8d3160c41e5e3f77081ae66d9b9aa0d5cff39da579c2318d58e0889c8",
+  "chromiumLocales": [
+    {
+      "lang": "fa",
+      "default": 8,
+      "settings": 8,
+      "newRule": 8,
+      "fallbackRule": 8,
+      "maxAllowed": 16,
+      "about": "0.3.1",
+      "updates": "0.3.1",
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "default": 8,
+      "settings": 8,
+      "newRule": 8,
+      "fallbackRule": 8,
+      "maxAllowed": 16,
+      "about": "0.3.1",
+      "updates": "0.3.1",
+      "errors": []
+    }
+  ],
+  "coreTestCounts": {
+    "total": 52,
+    "unit": 26,
+    "flight": 5,
+    "segments": 12,
+    "state": 5,
+    "transfer": 4,
+    "passed": 52
+  }
+}

@@ -1,0 +1,24 @@
+FluxDesk — Windows x64 preview
+==============================
+
+ZIP را کامل استخراج کن. اگر کنار فایل اجرایی DLL هم وجود دارد،
+همان‌جا کنارش نگه‌دار. FluxDesk به Microsoft Edge WebView2 Runtime نیاز دارد:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+این نسخه آزمایشی و بدون امضای ناشر است. روی میزبان واقعی ویندوز
+اجرا نشده؛ فایل اجرایی برای ویندوز x64 ساخته شده است. برای نخستین
+آزمایش، یک فایل بی‌اهمیت را در یک پوشهٔ خالی دانلود کن. فایل‌های
+SHA256SUMS برای بررسی یکپارچگی بسته هستند.
+
+برای خروج واقعی، «خروج از FluxDesk» را از منوی ترای بزن. ضربدرِ پنجرهٔ
+اصلی، در صورت دسترسی به ترای، فقط پنجره را پنهان می‌کند. اگر آیکون را
+نمی‌بینی، فهرست آیکون‌های مخفی کنار ساعت را نگاه کن.
+
+This software is not affiliated with the original IDM:
+FluxDesk is independent and does not include the IDM browser extension or
+binaries. The reference atlas documents the original templates; app features
+are implemented separately. See the version-specific verification notes.
+
+Extract the full ZIP before starting. Keep any accompanying DLL next to
+the executable. Microsoft Edge WebView2 Runtime is required. This is an
+unsigned Windows x64 preview; native Windows execution was not verified.

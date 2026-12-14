@@ -1,0 +1,50 @@
+[package]
+name = "fluxdesk"
+version = "0.3.2"
+description = "Personal HTTP and HTTPS download manager"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+flux-transfer = { path = "../transfer-core" }
+
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.15", default-features = false }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = true
+opt-level = "s"
+codegen-units = 8
+
+# Keep transfer work optimized for throughput, even with a compact GUI build.
+[profile.release.package.flux-transfer]
+opt-level = 3
+
+[profile.release.package.sha2]
+opt-level = 3
+
+[profile.release.package.digest]
+opt-level = 3
+
+[profile.release.package.hyper]
+opt-level = 3
+
+[profile.release.package.reqwest]
+opt-level = 3
+
+[profile.release.package.tokio]
+opt-level = 3

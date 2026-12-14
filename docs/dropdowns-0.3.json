@@ -1,0 +1,179 @@
+{
+  "subject": "FluxDesk 0.3.0: dropdown containment and menu anchoring",
+  "scope": "Linux Chromium renderer under the production CSP. Task-window CSS used at compact sizes. No Windows WebView2, native window, tray or screen-reader claim.",
+  "browser": "Chromium 158.0.8127.0",
+  "startedUTC": "2026-12-14T18:39:05Z",
+  "finishedUTC": "2026-12-14T18:40:14Z",
+  "commandPowerShell": [
+    "Set-Location tests",
+    "npm ci",
+    "npx playwright install chromium",
+    "$env:FLUX_DROPDOWN_ROUNDS='4'",
+    "$env:FLUX_DROPDOWN_WORKERS='2'",
+    "node dropdowns.cjs"
+  ],
+  "reproduction": "Run in a fresh checkout with Node.js and the bundled test lockfile. Each run creates a fresh browser context. CHROMIUM_PATH can select a compatible preinstalled browser. The exact recorded browser version and font metrics can affect pixel measurements.",
+  "languagesPerContext": [
+    "fa",
+    "en"
+  ],
+  "viewportCssPixels": [
+    [
+      850,
+      560
+    ],
+    [
+      430,
+      280
+    ],
+    [
+      488,
+      332
+    ],
+    [
+      531,
+      320
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "checks": [
+    "Field remains in its parent. List fits the viewport and its own dialog, opens above or below the field, stays aligned within 1 CSS px of its width and left edge, and maintains a 4 CSS px gap within 1 px.",
+    "The active option is visible. A 180-character uninterrupted run wraps without horizontal clipping. List scroll is local. Parent scrolling and resizing reposition the list or dismiss it when its field goes out of view.",
+    "Mouse, tap, Home, End, arrows, Page Down, Alt+Down, Space, Enter, Escape, Tab, type-ahead, hidden and disabled choices, outside click, change-event count and accessible roles/expanded state.",
+    "File Info, export, preferences, Atlas, both queue split buttons and context submenu. User-assigned queue labels wrap; flyouts follow their owning row on scroll."
+  ],
+  "contexts": [
+    {
+      "run": 1,
+      "deviceScaleFactor": 1.0,
+      "passedPlacements": 48,
+      "status": "pass"
+    },
+    {
+      "run": 2,
+      "deviceScaleFactor": 1.25,
+      "passedPlacements": 48,
+      "status": "pass"
+    },
+    {
+      "run": 3,
+      "deviceScaleFactor": 1.5,
+      "passedPlacements": 48,
+      "status": "pass"
+    },
+    {
+      "run": 4,
+      "deviceScaleFactor": 2.0,
+      "passedPlacements": 48,
+      "status": "pass"
+    }
+  ],
+  "totalPassedPlacements": 192,
+  "totalFailedPlacements": 0,
+  "rendererErrors": 0,
+  "comparison": {
+    "versions": {
+      "before": "0.2.0",
+      "after": "0.3.0"
+    },
+    "baselineSourceArchiveSha256": "943033aa13c47f5e6bf8cc2c24e3ae37a121f35ddfcc401784de65d14830f512",
+    "steps": [
+      "Use the browser demo at 850 by 560 CSS pixels, Persian, scale 1 and reduced motion. Wait for fonts. Keep the main queue and add one named Xscape. followed by 61 uppercase M characters (68 total).",
+      "Open the Start queue arrow. For the long queue label, record scrollWidth minus clientWidth in CSS pixels. This is text hidden by the label, not pixels drawn outside the window.",
+      "Right-click the demo table at (824, 500), open Add to queue. Record the submenu top before and after scrolling the parent menu to its end. The expected top is the owning row top minus 5 px, clamped to leave an 8 px viewport margin above and below.",
+      "Open Download File Info, select the long queue, and reopen its selector. Record trigger and list widths. Null for the old native popup means the browser exposed no measurable in-document list; it does not indicate a zero-width list."
+    ],
+    "measurementsCssPixels": {
+      "platform": "linux",
+      "chromium": "158.0.8127.0",
+      "language": "fa",
+      "viewport": [
+        850,
+        560
+      ],
+      "before": {
+        "queue": {
+          "chars": 68,
+          "labelWidth": 326,
+          "contentWidth": 846,
+          "horizontalOverflow": 520,
+          "menuLeft": 447,
+          "menuRight": 842
+        },
+        "beforeScroll": {
+          "parentScroll": 0,
+          "ownerTop": 433,
+          "expectedY": 395,
+          "actualY": 395,
+          "displacement": 0
+        },
+        "afterScroll": {
+          "parentScroll": 72,
+          "ownerTop": 361,
+          "expectedY": 356,
+          "actualY": 395,
+          "displacement": 39
+        },
+        "select": {
+          "native": true,
+          "textOverflow": "clip",
+          "fieldWidth": 263,
+          "pickerWidth": null,
+          "pickerInsideDialog": null
+        }
+      },
+      "after": {
+        "queue": {
+          "chars": 68,
+          "labelWidth": 326,
+          "contentWidth": 326,
+          "horizontalOverflow": 0,
+          "menuLeft": 447,
+          "menuRight": 842
+        },
+        "beforeScroll": {
+          "parentScroll": 0,
+          "ownerTop": 433,
+          "expectedY": 359,
+          "actualY": 359,
+          "displacement": 0
+        },
+        "afterScroll": {
+          "parentScroll": 72,
+          "ownerTop": 361,
+          "expectedY": 356,
+          "actualY": 356,
+          "displacement": 0
+        },
+        "select": {
+          "native": false,
+          "textOverflow": "ellipsis",
+          "fieldWidth": 263,
+          "pickerWidth": 263,
+          "pickerInsideDialog": true
+        }
+      }
+    }
+  },
+  "verifiedInputSha256": {
+    "ui/app.js": "310c3541ec0c791e253c7eab2577bf7273a20ebbf15bac740dbc2bea9044ee2c",
+    "ui/atlas-links.js": "024aafd68453e63082af2b64d14957517fb999bccf3c72502926f8507f377039",
+    "ui/atlas.js": "cb81a6d93e23b598228a8c96e5736849c9673b7a2651a5fee794ec76ae916efc",
+    "ui/dialogs.js": "8996c8c5834408a93d89a3fcd946d50271213e0be8c4e07dff0cc2007f1c888b",
+    "ui/dropdowns.js": "023f2a7880de1fa9a157c9e264a2c2fa0c7f627ec69cd779236be40763f68539",
+    "ui/telemetry.js": "e49ac626e674aed89a865422ff5e78de79321dce8a34388cbdca04664daaf8e4",
+    "ui/windows.js": "be283e0e5acbf0812592503f1a925c7e592f15410213c1b24649dd8dce2dad79",
+    "ui/atlas.css": "10d2fefb0fcaef4ea9ad8d1a9d81b7c3872e8b70739de4b5c4bab78e36b687b2",
+    "ui/dialogs.css": "0fedc18746f64a2f916c4dbfbb4d40fca0ed5481da0aa5bd6f61bbcea80bc596",
+    "ui/dropdowns.css": "93f0b2497bc1648b4104bd3097e4ebdd712992d27bdc9c027ec7d880b1d520af",
+    "ui/expressive.css": "5240c4c24f1d6e8302a2e3e63535b96318cccd56b166fccdd5bdf5cfc8822778",
+    "ui/theme.css": "f6983094ade3ce3c7af0ee22f8af55b62a15ec1a5a0040da3d2a940cb5cda79a",
+    "ui/windows.css": "08005b0637f844c15ac2a0cdc3b99ffee65e92f58ce5a65aa0320afdf187532b",
+    "ui/index.html": "cb0a0543f0f40340e79e26f3baf00865e9e5d1720e4559127a0e78920391b336",
+    "tests/dropdowns.cjs": "1c5fb8fc7850840ac13b20399c5983a3ac168e11c485e06140e85fee90158eef",
+    "src-tauri/tauri.conf.json": "b4966de8acf9812b436c0a759a0947af543c32d15a60aa804940e45d232725ca"
+  }
+}

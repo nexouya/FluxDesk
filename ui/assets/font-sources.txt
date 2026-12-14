@@ -1,0 +1,27 @@
+FluxDesk / local font assets
+All type and icon glyphs are embedded for offline use; no runtime CDN request.
+
+Google Sans Flex v5.000 (cedf1e9)
+Copyright 2015 The Google Sans Flex Authors
+https://github.com/google/fonts/tree/main/ofl/googlesansflex
+SIL Open Font License 1.1; see license-google-sans-flex.txt
+Local adaptation: upright, normal-width WOFF2; variable optical size,
+weight and roundness. All characters in the source file are retained.
+
+Vazirmatn v33.003, Arabic subset
+Copyright 2015 The Vazirmatn Project Authors
+https://github.com/google/fonts/tree/main/ofl/vazirmatn
+https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2
+SIL Open Font License 1.1; see license-vazirmatn.txt
+Google Fonts WOFF2 (unmodified), variable wght.
+
+Material Symbols Rounded v2.989
+Copyright 2026 Google LLC
+https://github.com/google/material-design-icons/tree/master/variablefont
+https://fonts.gstatic.com/s/materialsymbolsrounded/v392/sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190Fjzag.woff2
+Apache License 2.0; see license-material-symbols-rounded.txt
+Local adaptation: subset WOFF2 with variable FILL, GRAD, opsz and wght.
+See symbol-ligatures.txt for supported ligature names.
+
+The original FluxDesk application mark, empty-state illustration and icon
+exports are separate vector artwork, not extracted from vendor executables.

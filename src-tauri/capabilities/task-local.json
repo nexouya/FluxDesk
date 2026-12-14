@@ -1,0 +1,25 @@
+{
+  "identifier": "task-local",
+  "description": "Only local, Rust-created URL and transfer windows. No application exit or webview creation.",
+  "windows": [
+    "task-*"
+  ],
+  "permissions": [
+    "core:window:allow-close",
+    "allow-list-jobs",
+    "allow-add-job",
+    "allow-job-action",
+    "allow-update-job",
+    "allow-get-settings",
+    "allow-save-settings",
+    "allow-list-queues",
+    "allow-save-queues",
+    "allow-queue-action",
+    "allow-choose-folder",
+    "allow-open-job",
+    "allow-open-with",
+    "allow-open-task-window",
+    "allow-task-context",
+    "allow-set-task-stage"
+  ]
+}

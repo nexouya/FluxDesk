@@ -1,0 +1,37 @@
+/* Native task windows carry their own title bar, border and resize handles. */
+html[data-window=task] :is(#app,#menu-layer,#shell-config) { display: none !important }
+html[data-window=task] .fd-dialog[data-task-root][open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  filter: none;
+}
+html[data-window=task] .fd-dialog[data-task-root][hidden] { display:none !important }
+html[data-window=task] [data-task-root] > .fd-form {
+  block-size: 100%;
+  max-block-size: 100%;
+}
+html[data-window=task] [data-task-root] > .fd-form > .fd-body { flex: 1 1 auto }
+html[data-window=task] [data-task-root] > .fd-form > .fd-head > .fd-x { display: none }
+html[data-window=task] .task-error {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-block-size: 100%;
+  gap: 16px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+@media(max-height: 380px) {
+  html[data-window=task] [data-task-root] > .fd-form > .fd-head { padding-block: 8px }
+  html[data-window=task] [data-task-root] > .fd-form > .fd-footer { padding-block: 7px }
+}

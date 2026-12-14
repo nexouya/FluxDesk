@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=FluxDesk
+GenericName=Download Manager
+GenericName[fa]=مدیریت دانلود
+Comment=Manage downloads, queues and resumable transfers
+Comment[fa]=مدیریت دانلودها، صف‌ها و ادامهٔ دریافت فایل‌های نیمه‌کاره
+Exec=fluxdesk
+Icon=fluxdesk
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=Download;Transfer;Queue;HTTP;HTTPS;
+Keywords[fa]=دانلود;دریافت;صف;انتقال;
+StartupWMClass=fluxdesk

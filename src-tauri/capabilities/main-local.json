@@ -1,0 +1,26 @@
+{
+  "identifier": "main-local",
+  "description": "Main manager window, including explicit application exit and local task launch.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:window:allow-close",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-list-jobs",
+    "allow-add-job",
+    "allow-job-action",
+    "allow-update-job",
+    "allow-get-settings",
+    "allow-save-settings",
+    "allow-list-queues",
+    "allow-save-queues",
+    "allow-queue-action",
+    "allow-choose-folder",
+    "allow-open-job",
+    "allow-open-with",
+    "allow-open-task-window",
+    "allow-quit-app"
+  ]
+}

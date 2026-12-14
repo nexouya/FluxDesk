@@ -1,0 +1,56 @@
+{
+  "oldVersion": "0.2.0",
+  "newVersion": "0.3.0",
+  "host": "Linux x86_64",
+  "windowsRuntimeTested": false,
+  "oldArchiveSha256": "943033aa13c47f5e6bf8cc2c24e3ae37a121f35ddfcc401784de65d14830f512",
+  "driverSha256": "7d1b3d050519ec0ef807c4f25699453e6dcfedeeb9d649bf26c48718437a439a",
+  "harnessSha256": "ba1793ab7b3bc52003a331792805e677e8c982d2344272027085f8a2dfb170a2",
+  "runs": [
+    {
+      "seedBytes": 1105694,
+      "resumedBytes": 1105694,
+      "newRangeBytes": 24060173,
+      "totalBytes": 25165867,
+      "sha256": "57cf3c514a5082a66962149f329bbab2c5c55ed194824c976b661ed9d8a15dfa",
+      "savedConnectionCap": 4,
+      "preservedCompletedJob": true
+    },
+    {
+      "seedBytes": 1103872,
+      "resumedBytes": 1103872,
+      "newRangeBytes": 24061995,
+      "totalBytes": 25165867,
+      "sha256": "57cf3c514a5082a66962149f329bbab2c5c55ed194824c976b661ed9d8a15dfa",
+      "savedConnectionCap": 4,
+      "preservedCompletedJob": true
+    },
+    {
+      "seedBytes": 1071104,
+      "resumedBytes": 1071104,
+      "newRangeBytes": 24094763,
+      "totalBytes": 25165867,
+      "sha256": "57cf3c514a5082a66962149f329bbab2c5c55ed194824c976b661ed9d8a15dfa",
+      "savedConnectionCap": 4,
+      "preservedCompletedJob": true
+    },
+    {
+      "seedBytes": 1103872,
+      "resumedBytes": 1103872,
+      "newRangeBytes": 24061995,
+      "totalBytes": 25165867,
+      "sha256": "57cf3c514a5082a66962149f329bbab2c5c55ed194824c976b661ed9d8a15dfa",
+      "savedConnectionCap": 4,
+      "preservedCompletedJob": true
+    },
+    {
+      "seedBytes": 1058251,
+      "resumedBytes": 1058251,
+      "newRangeBytes": 24107616,
+      "totalBytes": 25165867,
+      "sha256": "57cf3c514a5082a66962149f329bbab2c5c55ed194824c976b661ed9d8a15dfa",
+      "savedConnectionCap": 4,
+      "preservedCompletedJob": true
+    }
+  ]
+}

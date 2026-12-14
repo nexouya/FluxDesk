@@ -1,0 +1,1935 @@
+{
+  "version": "0.2.0",
+  "generatedUtc": "2026-12-14T17:56:57.897658+00:00",
+  "target": "x86_64-pc-windows-gnu",
+  "windowsRuntimeTested": false,
+  "windowsInstallerExecuted": false,
+  "signed": false,
+  "scope": {
+    "core": "Linux Rust execution with synthetic loopback HTTP, separate temp directories and actual crash/recovery.",
+    "renderer": "Chromium with application CSP and a separate mocked queue fixture, not installed Windows.",
+    "live": "Chromium controls the real Rust engine via a test-only line adapter. This is not native Tauri IPC.",
+    "package": "Static PE/version/loader checks and NSIS test/unpack/payload comparison, not separate recompilations or launches."
+  },
+  "buildSourceManifestSha256": "a3b0b8dbd543ef74dcbeefe91cb360909041e0b7bd5219a70fda1e4e3330d41e",
+  "buildSourceFiles": {
+    "src-tauri/capabilities/main-local.json": "3cceb27d79fcf95133a84134847d6dc786f9c48dcee1ac5908b64bd847c66859",
+    "src-tauri/icons/128x128.png": "d1ebed2c3887d4d1ffe532817b9acc21a7b9d37242ace43aa75879e226d1cc98",
+    "src-tauri/icons/128x128@2x.png": "ba93946cc724543e5a7030b53b135747714db3dceebf9ec74c33609c9f4a5165",
+    "src-tauri/icons/32x32.png": "8657dbb058174e4423acfeccc0d179d8b8075d8a6d468539d499c62b8a610bb1",
+    "src-tauri/icons/icon.ico": "9d6fafd8b1d7d27ae602d504933a5cb3612b150dab423a28d06ee3e7a32f62a2",
+    "src-tauri/icons/icon.png": "ba93946cc724543e5a7030b53b135747714db3dceebf9ec74c33609c9f4a5165",
+    "src-tauri/src/desktop.rs": "436eca39875ddca1bc2e05904cf798217cb1a314a0549d3fc987866089a2fb4a",
+    "src-tauri/src/main.rs": "0a925ed0604e59a9726868ea97600f2e2477276fe1233a0cd740fc5787e484c8",
+    "transfer-core/src/files.rs": "4730784010bbd37f3f1f6194a4a0b1cbc0f4dfd675a7dea81a31ebd6f721ab03",
+    "transfer-core/src/lib.rs": "e3fc3a4362c43e8175248cc92f8ab319981f096851c8657c9afb3fd77d8ce325",
+    "transfer-core/src/model.rs": "ad4cc33cfd51ce4bc492b8c6c5110531d6002b9dc5347e096314b519cf9436a5",
+    "transfer-core/src/schedule.rs": "07abb43296a7aa8e9a28b44fad6250ae12a1204114e6995cba0d343ba77a1f13",
+    "transfer-core/src/transfer.rs": "0fba2f9d5336d582a47fa9839be29547e1469fb78b1504bfcd51cdb38ab29496",
+    "transfer-core/src/transfer/http.rs": "5f9a7f97df238b5164ea002d495ec02967e4432a6fd4399af0e4f53b96cef394",
+    "transfer-core/src/transfer/integrity.rs": "53d62abbab52252a5dbe54fdd646a58d791d4a89c1b20fb7a92c1d9b6c19fbf9",
+    "transfer-core/src/transfer/rate.rs": "8103c98e1a6a75c446396eea93f1d62584f0acd09269ada6d682857c2b790d58",
+    "ui/app.js": "776cbf1ff05e21c42ae4cd5511f64cc722652a528c87123f84e4edc62aee592c",
+    "ui/assets/empty.svg": "852bfe57ca2d8f35f42354e73d949bde272dbfb0f4cafb270dce96eb4ee82541",
+    "ui/assets/flux-128.png": "d1ebed2c3887d4d1ffe532817b9acc21a7b9d37242ace43aa75879e226d1cc98",
+    "ui/assets/flux-256.png": "ba93946cc724543e5a7030b53b135747714db3dceebf9ec74c33609c9f4a5165",
+    "ui/assets/flux-32.png": "8657dbb058174e4423acfeccc0d179d8b8075d8a6d468539d499c62b8a610bb1",
+    "ui/assets/flux-512.png": "f91db17e0cf3d2bb74c0f587bca474efb00bd9dd261d7a828dd5aafd3073a9e4",
+    "ui/assets/flux.ico": "9d6fafd8b1d7d27ae602d504933a5cb3612b150dab423a28d06ee3e7a32f62a2",
+    "ui/assets/flux.svg": "b987db94b70e6f3e4e3fd1a1735d352e821a88f42c9c6fd3c8eea04465f51f01",
+    "ui/assets/font-sources.txt": "b822ccf9a7d97c21296ebf3345ee8cc85d9a28f1e295577439523ae74931693d",
+    "ui/assets/google-sans-flex.woff2": "74e0cb4fc5ad555fdf551a8dfa45ebd67e28f47eda8d784095fc78e007b5f6c2",
+    "ui/assets/license-google-sans-flex.txt": "fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137",
+    "ui/assets/license-material-symbols-rounded.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "ui/assets/license-vazirmatn.txt": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+    "ui/assets/material-symbols-rounded.woff2": "e444a6ac92aa363c2ee4bb4ec2206a3001405a168e3672c594b7be863300cb5e",
+    "ui/assets/symbol-ligatures.txt": "a4b687e472402a683d9d9e4593d0b9f710959985a99d20d50e169e92578350d2",
+    "ui/assets/vazirmatn-fa.woff2": "84a382e46c30fb4f73d0e3800c16d0af15888e2731e57fa5f93e2c29a2c6a957",
+    "ui/atlas-data.json": "b7da59f8db898c7fece5124c3bce701a57da9a31a2f56f7523347f2750d8ddd7",
+    "ui/atlas-links.js": "024aafd68453e63082af2b64d14957517fb999bccf3c72502926f8507f377039",
+    "ui/atlas.css": "10d2fefb0fcaef4ea9ad8d1a9d81b7c3872e8b70739de4b5c4bab78e36b687b2",
+    "ui/atlas.js": "cb81a6d93e23b598228a8c96e5736849c9673b7a2651a5fee794ec76ae916efc",
+    "ui/dialogs.css": "0fedc18746f64a2f916c4dbfbb4d40fca0ed5481da0aa5bd6f61bbcea80bc596",
+    "ui/dialogs.js": "bf5955175a597031628abf4b946945a0d205ca0a185f0fe3e3a93e5b2654711b",
+    "ui/expressive.css": "5240c4c24f1d6e8302a2e3e63535b96318cccd56b166fccdd5bdf5cfc8822778",
+    "ui/index.html": "5405db2a7fb9fa96df333b1eccccf3cebb53dd76b2b9cd297f110f14605ab2fd",
+    "ui/telemetry.js": "e49ac626e674aed89a865422ff5e78de79321dce8a34388cbdca04664daaf8e4",
+    "ui/theme.css": "f6983094ade3ce3c7af0ee22f8af55b62a15ec1a5a0040da3d2a940cb5cda79a",
+    "src-tauri/build.rs": "3a1a8630502fa9e4af2943eb8db6c2cb60eb93d4f09abbc3e2dee984f0e1e6d5",
+    "src-tauri/Cargo.toml": "f361b2496266f4052df4ca0faff7f3d5a93c884b902a6e259a932d0a02201a8d",
+    "src-tauri/Cargo.lock": "47db7dbeeb8b98579922f0d3962a4cb713d2743b7c08acccd814d5e20c40a484",
+    "src-tauri/tauri.conf.json": "680689c72a83b24f602ca3cbc093b9d2970c5b5a7f507ff6cf1c78bb4a414bf0",
+    "transfer-core/Cargo.toml": "633713f261581a85ce1c10c6fb642919a6b34679dd9154f6a6332a6617326edd",
+    "transfer-core/Cargo.lock": "a3974b110bb3a622f82e9523cb8160d35f23e524b6ab363c30bb850a2faf4f6a"
+  },
+  "artifactSha256": {
+    "FluxDesk_0.2.0_x64-setup.exe": "e4fb63fc7b1c824a1defa38eaba1ac53d0e903ae081b65e94d4ae63cb3931667",
+    "fluxdesk.exe": "b3afa1cb595d1dfeee6e5c0fe70dd4bcadc3f8134587c938d349ed6feac7bd61",
+    "WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+  },
+  "scopeNote": "The four gates below were rerun on frozen inputs. They are not counts of separate releases. SHA-256 checks provide consistency, not publisher identity.",
+  "manifestFormat": "SHA-256 over UTF-8 lines: digest, two spaces, relative file name, LF, in buildSourceFiles insertion order.",
+  "gateDigestFormat": "SHA-256 of Python json.dumps(mapping,sort_keys=True).encode() for the inputNames of each gate. release/ refers to artifactSha256 by basename.",
+  "testInputSha256": {
+    "tests/repeat.py": "4a4323d322c0dd8f7a6d7549be9287cb55fa6e7a8e31a327f8cb5c345db5471f",
+    "transfer-core/tests/flight.rs": "d4f5c236cd8ac55679b97316a3623240dda6c2277b85cae324d70aa16f4f5261",
+    "transfer-core/tests/segments.rs": "15cf127cdc8f7eb7088d3ca616f91ca53f26a242a3c79c6442d94665a7deecff",
+    "transfer-core/tests/state.rs": "42be62bfbefc5189b3b67f51ec8949895782eebfefa5074bbb4b1fdb6decce6a",
+    "transfer-core/tests/transfer.rs": "c3f8311f7ced684e8ae70648aea35f56377eb3896a6d634ac53c329a2bb77415",
+    "tests/package-lock.json": "05aa8c5678d1c9feb6a69c8652c0790d770778e35b57e89a08fd104a849da6c3",
+    "tests/package.json": "a3de45f169dafe3c21238a45bc782855daa190be332676bbb23dbd2dd3ab3792",
+    "tests/queue.cjs": "9feeeb2b93bf66801fba0c089e23d49388d7a424a038f03453eee1f53990c3c9",
+    "tests/ui.cjs": "3c44cdc98666692a8446fcb4dca3d208a5727f96c06c7833ba184fa3d9e2a121",
+    "tests/live-bridge.cjs": "0b7bf86dc4ccad2ce74f656fba165ce97030652001ddc46ac59468632d07bff3",
+    "transfer-core/examples/ui_fixture.rs": "383512f35c22bc2c6e7ad4670bd75ce9951170f1b643ec77e727fc239dd65ef0",
+    "tests/verify-installer.py": "603bd66df85dd979c21e0b824f835121357d4db507dee03240bd1106ff88052a",
+    "tests/verify-pe.py": "ba93867b64b527147af0c982dc69fe7b5bfc05216ae1459d8089903ae6832de5"
+  },
+  "gates": {
+    "core": {
+      "complete": true,
+      "count": 40,
+      "host": "Linux x86_64",
+      "inputSha256": "417114652da7874e9b2b17fd427eee843eba8216938f6c8ec46751f03e01f030",
+      "passed": 40,
+      "phase": "core",
+      "results": [
+        {
+          "flight": {
+            "millis": 3319,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "9959d88e6a74002a6b887c15c5e83f6aa76932a1d09a0d47d70a6c8889c4e6c9",
+          "ok": true,
+          "run": 1,
+          "seconds": 8.99,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1966,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "06ea428b83fdcb4e9f771ffba6d5f09279289e63075aed5309bf676eb50096bf",
+          "ok": true,
+          "run": 2,
+          "seconds": 8.416,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 2069,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 5
+          },
+          "logSha256": "03ffe4d2afc7e3859f2617b0220eb51f2bcf52937516082848595a340866b8a3",
+          "ok": true,
+          "run": 3,
+          "seconds": 8.975,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1623,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "262d8babee70b4ea292296062391788110bfc86f3e143a367fe94441a1a631be",
+          "ok": true,
+          "run": 4,
+          "seconds": 7.537,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1727,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "04976c6d10b34e78af3147fd13dacb43ee2900b918d51ec8f9f7cc7e36d23bf8",
+          "ok": true,
+          "run": 5,
+          "seconds": 11.523,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1815,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 5
+          },
+          "logSha256": "c5bff99387966eef75b78ed130550225b05c6082449c1c3b481c73e2c2ae13d8",
+          "ok": true,
+          "run": 6,
+          "seconds": 10.123,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 997,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "d67c7634ded08a55ccdf9ca6600d3709f989761ed740316ef06a09e075bc6daa",
+          "ok": true,
+          "run": 7,
+          "seconds": 8.674,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1028,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "3b4d077948fee0405310ddf18868d32f724062d85b99e2355fe6dc511ad58025",
+          "ok": true,
+          "run": 8,
+          "seconds": 7.616,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 2093,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "95fdf6ae514cc60db7dd2b4a028842e5b313268d2cabea4fc996b05e95019886",
+          "ok": true,
+          "run": 9,
+          "seconds": 9.435,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 2201,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "48cea8a0698c0e8c70b59f2e5e6059fb372dd4f54dfe04d902ed4f83bb78bd01",
+          "ok": true,
+          "run": 10,
+          "seconds": 13.912,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1473,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "45ce519df4c6ebcd30fa8579035ecae3349dff6bd01dd60660f7ba624eb8e353",
+          "ok": true,
+          "run": 11,
+          "seconds": 9.004,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1657,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "52b275be78a6e29722261785d7d3d223b3f41dc679dd32055cdfc9d099f4a220",
+          "ok": true,
+          "run": 12,
+          "seconds": 12.517,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1200,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "e457c1b0f953c9348f307022b902ffad273710ae0ee4ac24f39b0dcbd335ba07",
+          "ok": true,
+          "run": 13,
+          "seconds": 9.629,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 2526,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "e6a190ddf03ca3a405f4c01c5f91fe8701ceb57bfef7760508d1ceac028ae229",
+          "ok": true,
+          "run": 14,
+          "seconds": 13.743,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 6751,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "7686bd07d104f27fbcbaa46d1b5098ddb08e557402127952f30093d35e17deb9",
+          "ok": true,
+          "run": 15,
+          "seconds": 15.102,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 4657,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "73b29927776344a3359c9c5c39d5b94eca91d279992e94da4b67ef0258f54473",
+          "ok": true,
+          "run": 16,
+          "seconds": 12.79,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1188,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "fac09acf67a7bb672558872d6d7953f2ec2dfc73483a22f43f5cc44139d9c225",
+          "ok": true,
+          "run": 17,
+          "seconds": 14.18,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1876,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "f6ce2a9d6befb7b14f08381998d616eca2528d083003baf84114d18e289c53c6",
+          "ok": true,
+          "run": 18,
+          "seconds": 13.203,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1032,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "9676fd050d15df2c5060d004d4e16ddc7ecbeb05b1d9373255c6d0f4696b448a",
+          "ok": true,
+          "run": 19,
+          "seconds": 11.42,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 3574,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "165a0dcf13fbaa0eca61859fb8628ce38e41be6100f3ee5f9ca674dd7531d10f",
+          "ok": true,
+          "run": 20,
+          "seconds": 12.483,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1576,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "daef6bbf0153d4ee037f36dc3ac0883fb056be219b18fa1dec0ffab719f0280c",
+          "ok": true,
+          "run": 21,
+          "seconds": 7.687,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1261,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "e091a4adb33bfcd979c591557835167f4649e6249f7d3a020fa06ce23ef34713",
+          "ok": true,
+          "run": 22,
+          "seconds": 9.381,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1203,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "86cb6bb8b9dd1d4dfc6c8ba332ef25db9df2810a18f13e9ac37cc647bf54a1a3",
+          "ok": true,
+          "run": 23,
+          "seconds": 10.863,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1352,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "e8bd599ef9e6f9e8a78e07f413d013067cec7d33aa8efcef6e34e3e6c54becda",
+          "ok": true,
+          "run": 24,
+          "seconds": 11.508,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 3673,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "2e132f2a229a98eaee67bd4a4529a402ac1a1194856b3eef362d3ae0f2dce9cd",
+          "ok": true,
+          "run": 25,
+          "seconds": 10.206,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 881,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "3b47df9d911d1204bf817cef8112ef489fada7831e6c896a08a03ccbb162d8e1",
+          "ok": true,
+          "run": 26,
+          "seconds": 15.057,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 6577,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "a66210dfec889672dfed14f25ba9d9cbcfa5f317d2cd17b2920a251bd340f38c",
+          "ok": true,
+          "run": 27,
+          "seconds": 13.411,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1163,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "bcc8424c0f606bf9fb3b4f3d94db015c742041706244766150e6d5b27e22a620",
+          "ok": true,
+          "run": 28,
+          "seconds": 10.777,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1259,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "2101cba6a176012577996d2566a243d9db83b90a4945952557794a4d8d9cdd39",
+          "ok": true,
+          "run": 29,
+          "seconds": 13.388,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 3341,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "472b461edd5c163cf07b3ce7e70f6f8e28ab481b4d174816c2e79e453a8e4f7e",
+          "ok": true,
+          "run": 30,
+          "seconds": 14.131,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 3660,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "11740e21dabc9e0f514ca7f2afa88cb62acaabd708a5258508e176821692dcd8",
+          "ok": true,
+          "run": 31,
+          "seconds": 12.803,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1985,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "f2c338307cb072ca4c3fe882c9c6c4b492437cefdb84c36f1d45250eb763d299",
+          "ok": true,
+          "run": 32,
+          "seconds": 12.791,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1688,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "5d5ab3b3da5304cbd42c3312dc3e41464ccaeb5a8fa955e71d01140e00f6e4c2",
+          "ok": true,
+          "run": 33,
+          "seconds": 14.537,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1715,
+            "peak": 3,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "fa01c6f92fee34442639a02fa240b415232c144951f7e431b8c94dfd58ff83b9",
+          "ok": true,
+          "run": 34,
+          "seconds": 13.769,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 855,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "0baf444ab7859d38fb5a1795d2be245220e6677b8a5bf6f949e99e9bc5894776",
+          "ok": true,
+          "run": 35,
+          "seconds": 15.467,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 3211,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "04e368d5851ae0849da331d0490e8ba417c4853408e370b8b28d6e8fafc47b48",
+          "ok": true,
+          "run": 36,
+          "seconds": 14.803,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 3214,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "3606acd75388eddad2c09954b3e499c77000e876b5da00eee18a4c4b6bf028ad",
+          "ok": true,
+          "run": 37,
+          "seconds": 12.659,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1986,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "b0cdeecbbb6c81282064f064c1c7bb0162f3568e444ea27b477962c8e8d17d7e",
+          "ok": true,
+          "run": 38,
+          "seconds": 10.22,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1872,
+            "peak": 4,
+            "ranges": 15,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "a9f6da692337e03f60f1e55bfc9f6b4345c234a4805479db728b77dd002459a8",
+          "ok": true,
+          "run": 39,
+          "seconds": 11.085,
+          "tests": 41
+        },
+        {
+          "flight": {
+            "millis": 1247,
+            "peak": 4,
+            "ranges": 14,
+            "size": 4194441,
+            "sockets": 4
+          },
+          "logSha256": "da5513d156ca6d8f9997d7404184bd01c29ebca548f9df4139b7d4d0b349761c",
+          "ok": true,
+          "run": 40,
+          "seconds": 8.976,
+          "tests": 41
+        }
+      ],
+      "seconds": 160.64,
+      "started": "2026-12-14T17:48:18.300332+00:00",
+      "workers": 3,
+      "inputNames": [
+        "tests/repeat.py",
+        "transfer-core/Cargo.lock",
+        "transfer-core/Cargo.toml",
+        "transfer-core/src/files.rs",
+        "transfer-core/src/lib.rs",
+        "transfer-core/src/model.rs",
+        "transfer-core/src/schedule.rs",
+        "transfer-core/src/transfer.rs",
+        "transfer-core/src/transfer/http.rs",
+        "transfer-core/src/transfer/integrity.rs",
+        "transfer-core/src/transfer/rate.rs",
+        "transfer-core/tests/flight.rs",
+        "transfer-core/tests/segments.rs",
+        "transfer-core/tests/state.rs",
+        "transfer-core/tests/transfer.rs"
+      ]
+    },
+    "renderer": {
+      "complete": true,
+      "count": 40,
+      "host": "Linux x86_64",
+      "inputSha256": "c49683be91698fd542912e8dd2fd766c9817df72dd20a124596ccf1fa8ca0031",
+      "passed": 40,
+      "phase": "renderer",
+      "results": [
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 1,
+          "seconds": 41.376
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 2,
+          "seconds": 36.478
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 3,
+          "seconds": 40.817
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 4,
+          "seconds": 62.418
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 5,
+          "seconds": 54.378
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 6,
+          "seconds": 66.514
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 7,
+          "seconds": 65.917
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 8,
+          "seconds": 66.986
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 9,
+          "seconds": 70.974
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 10,
+          "seconds": 38.933
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 11,
+          "seconds": 37.796
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 12,
+          "seconds": 34.483
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 13,
+          "seconds": 34.714
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 14,
+          "seconds": 28.76
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 15,
+          "seconds": 30.764
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 16,
+          "seconds": 27.603
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 17,
+          "seconds": 25.131
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 18,
+          "seconds": 21.666
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 19,
+          "seconds": 27.234
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 20,
+          "seconds": 26.876
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 21,
+          "seconds": 22.799
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 22,
+          "seconds": 37.821
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 23,
+          "seconds": 42.107
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 24,
+          "seconds": 50.603
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 25,
+          "seconds": 56.027
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 26,
+          "seconds": 63.335
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 27,
+          "seconds": 51.118
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 28,
+          "seconds": 35.038
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 29,
+          "seconds": 30.15
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 30,
+          "seconds": 25.219
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 31,
+          "seconds": 28.738
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 32,
+          "seconds": 28.47
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 33,
+          "seconds": 28.891
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 34,
+          "seconds": 27.054
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 35,
+          "seconds": 41.021
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 36,
+          "seconds": 38.348
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 37,
+          "seconds": 35.043
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 38,
+          "seconds": 29.894
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 39,
+          "seconds": 27.932
+        },
+        {
+          "browser": "158.0.8127.0",
+          "checks": 15,
+          "logSha256": "5320b2d182c4b4c49493c2f42d3bae9d892b7c9acfdbfb27e0c999ef835ab683",
+          "ok": true,
+          "run": 40,
+          "seconds": 19.06
+        }
+      ],
+      "seconds": 525.74,
+      "started": "2026-12-14T17:48:07.689962+00:00",
+      "suites": [
+        "ui.cjs",
+        "queue.cjs"
+      ],
+      "workers": 3,
+      "inputNames": [
+        "src-tauri/tauri.conf.json",
+        "tests/package-lock.json",
+        "tests/package.json",
+        "tests/queue.cjs",
+        "tests/repeat.py",
+        "tests/ui.cjs",
+        "ui/app.js",
+        "ui/assets/empty.svg",
+        "ui/assets/flux-128.png",
+        "ui/assets/flux-256.png",
+        "ui/assets/flux-32.png",
+        "ui/assets/flux-512.png",
+        "ui/assets/flux.ico",
+        "ui/assets/flux.svg",
+        "ui/assets/font-sources.txt",
+        "ui/assets/google-sans-flex.woff2",
+        "ui/assets/license-google-sans-flex.txt",
+        "ui/assets/license-material-symbols-rounded.txt",
+        "ui/assets/license-vazirmatn.txt",
+        "ui/assets/material-symbols-rounded.woff2",
+        "ui/assets/symbol-ligatures.txt",
+        "ui/assets/vazirmatn-fa.woff2",
+        "ui/atlas-data.json",
+        "ui/atlas-links.js",
+        "ui/atlas.css",
+        "ui/atlas.js",
+        "ui/dialogs.css",
+        "ui/dialogs.js",
+        "ui/expressive.css",
+        "ui/index.html",
+        "ui/telemetry.js",
+        "ui/theme.css"
+      ]
+    },
+    "live": {
+      "complete": true,
+      "count": 40,
+      "fixtureSha256": "6b14d8add1af51268ecdb0a49e40b2c6b814c33a1a8f12c22247fcd819a6ba9d",
+      "host": "Linux x86_64",
+      "inputSha256": "29d2a73657968e618195a9c54b8868ac200da712690120f228935cc9a66a65fb",
+      "passed": 40,
+      "phase": "live",
+      "results": [
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1439170,
+            "ranges": 26,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "269a1c7544c61b683889b74a2f704a7837700f2ae07f073d2a5604c27f11604a",
+          "ok": true,
+          "run": 1,
+          "seconds": 24.72
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1439170,
+            "ranges": 27,
+            "resumed": 19,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "533ccfca63c235ac8b3b321382e7f9912f22e6d60668ab7cf7829c74c322d670",
+          "ok": true,
+          "run": 2,
+          "seconds": 24.597
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 3131113,
+            "ranges": 30,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "24f3a809c866a7e076c41c6528c1cd253f6d941ff6fc40e75fb3858264b295ea",
+          "ok": true,
+          "run": 3,
+          "seconds": 28.753
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1829764,
+            "ranges": 29,
+            "resumed": 21,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "a0b6d648e50c982c5f918365337a5f04eb03f02a328376c3df3ac622370af5db",
+          "ok": true,
+          "run": 4,
+          "seconds": 24.208
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2260676,
+            "ranges": 33,
+            "resumed": 21,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "e7797a4c2708941c9e607a46318960c42ea8c071e0bb601dd2fecee3152a2c89",
+          "ok": true,
+          "run": 5,
+          "seconds": 30.911
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2387692,
+            "ranges": 28,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "18909d104bee8394f40d68f5ce21bcdf6f883cf1eaa80279344dcd9e67e1b2f9",
+          "ok": true,
+          "run": 6,
+          "seconds": 23.885
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1791302,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "fb45cffd5f314805a1dea12026781f35fd865a137f9529c7871fd19670e86887",
+          "ok": true,
+          "run": 7,
+          "seconds": 29.862
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1567620,
+            "ranges": 30,
+            "resumed": 22,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "37ccc688e9c171ad531195bd3aa2ecf5846c104406ba7c27738dbbe60d542562",
+          "ok": true,
+          "run": 8,
+          "seconds": 38.304
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2311065,
+            "ranges": 28,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "38dec2533bba2420aa75c43e17d1c8dbd8e16d1349342a2132e7d04dd8ff7970",
+          "ok": true,
+          "run": 9,
+          "seconds": 19.65
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1239940,
+            "ranges": 26,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "89a7059cd4ce22e1e4dd7cd15c6e49b082f862c7c1eb57de3b1eb8458907b989",
+          "ok": true,
+          "run": 10,
+          "seconds": 16.491
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2013890,
+            "ranges": 26,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "5970779e018a68bd4d8794d9ee98a7b95509fd435d2dd3d82844c21842b88fbe",
+          "ok": true,
+          "run": 11,
+          "seconds": 15.003
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1829711,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "e61a59e280dbceb3fca2412b6f6676e5973befcc3475714bf926906a854cdf91",
+          "ok": true,
+          "run": 12,
+          "seconds": 12.181
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1766850,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "d5882f7636c016a8ca65ea96dee17d8fa3f47ac9da93de2f3a2af59644c4bad1",
+          "ok": true,
+          "run": 13,
+          "seconds": 10.821
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1376256,
+            "ranges": 26,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "b102ce238f72f60412162bb39c54ad98101423b289fbc2d8fdea68523c087ce9",
+          "ok": true,
+          "run": 14,
+          "seconds": 9.596
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1090948,
+            "ranges": 25,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "9799fdf35cdeb60f561c9e28cdb77744997b8a4dafebc69e9c8a443c16ee2903",
+          "ok": true,
+          "run": 15,
+          "seconds": 11.149
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1242562,
+            "ranges": 24,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "74e9ad86db2ac5100cf39b169e4ecd444035558379770a44be0c2b3aeb8ffa4c",
+          "ok": true,
+          "run": 16,
+          "seconds": 11.092
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 986950,
+            "ranges": 23,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "21a014e128da59eb82ead7e7c81930554accaf7862fd5e356ff25d29aa3923fe",
+          "ok": true,
+          "run": 17,
+          "seconds": 9.428
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1761606,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "6f9372d369885e5451d6e9ebe592b35182ac842cb4d4f01cd01f90d8094c788b",
+          "ok": true,
+          "run": 18,
+          "seconds": 11.622
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 3623434,
+            "ranges": 31,
+            "resumed": 15,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "435f4216782e9e02ff7afced56a5ad58d3ee9caff785cd0351585fc6994b1e8f",
+          "ok": true,
+          "run": 19,
+          "seconds": 24.331
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2982601,
+            "ranges": 29,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "820df347405e0a2a76133d7a21ed54f629f36bd57048c0a25878475314eea283",
+          "ok": true,
+          "run": 20,
+          "seconds": 17.652
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1761606,
+            "ranges": 24,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "0c8594b5644e9828a7cf15938347b29c5a995633c16f5e074be38ca37fe6c3ba",
+          "ok": true,
+          "run": 21,
+          "seconds": 11.436
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2520734,
+            "ranges": 29,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "1352122ca5421dfcd991f3558d3d1755ff96ca29f8685ebd67e07f9c4bef14e1",
+          "ok": true,
+          "run": 22,
+          "seconds": 13.585
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2655498,
+            "ranges": 28,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "3c262c8395c3c83714effb8ae2740a481936f805505addd069ba9e969c996f57",
+          "ok": true,
+          "run": 23,
+          "seconds": 13.342
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1829764,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "9a6d1a5f39b34ae1d399428c2067d6d64b281422b7f41e130cbe560758a94403",
+          "ok": true,
+          "run": 24,
+          "seconds": 12.332
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1698692,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "72132232a70939cd8f8a32e361635d19afd28b3865f5730ba4efddb1c6f97ce9",
+          "ok": true,
+          "run": 25,
+          "seconds": 12.608
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1892678,
+            "ranges": 24,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "c938431ee9ca5a3d5470ac7e3a483ecf15479fddc57ceb0949be7e094ded8831",
+          "ok": true,
+          "run": 26,
+          "seconds": 12.522
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 986950,
+            "ranges": 23,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "21a014e128da59eb82ead7e7c81930554accaf7862fd5e356ff25d29aa3923fe",
+          "ok": true,
+          "run": 27,
+          "seconds": 9.597
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1090948,
+            "ranges": 24,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "34b647ee6396398ed89a7c8f1fe1e263e3d3887b92d8ea332b1c9d8d03373303",
+          "ok": true,
+          "run": 28,
+          "seconds": 11.59
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2289276,
+            "ranges": 28,
+            "resumed": 16,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "cec888a0706fb2ff23a1237dd26efb9ccc090ab9c175d71b3eb28f2e6df3c57e",
+          "ok": true,
+          "run": 29,
+          "seconds": 14.722
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 3473615,
+            "ranges": 31,
+            "resumed": 15,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "c4e7bd242a1329fcf8779b860f02f283cfdc1397ef15847cd4211117414bd2d2",
+          "ok": true,
+          "run": 30,
+          "seconds": 25.915
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2224678,
+            "ranges": 31,
+            "resumed": 19,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "88ca3261542588884de6f948e3e309402e5c823e533e011032d1b574c076de84",
+          "ok": true,
+          "run": 31,
+          "seconds": 21.713
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 2287384,
+            "ranges": 28,
+            "resumed": 19,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "2f98f4f7cd0d3ce0fce1f0d48b20a86a7b6d86a17081f2c6f5f2c61988c34498",
+          "ok": true,
+          "run": 32,
+          "seconds": 22.711
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 3156965,
+            "ranges": 30,
+            "resumed": 15,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "973517ffbe7da7765886af2176431c8ed7d63d0daf694f9acfc0261e8def80e8",
+          "ok": true,
+          "run": 33,
+          "seconds": 29.585
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 4116903,
+            "ranges": 32,
+            "resumed": 15,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "70a10f77146373e6c4f082ee04470ead90b2347be4ccbc8e2577e6fda021f222",
+          "ok": true,
+          "run": 34,
+          "seconds": 35.039
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1239940,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "14187267812c91ded868a276ba9ed8914a3c35d863b882038362f918c146ab5d",
+          "ok": true,
+          "run": 35,
+          "seconds": 22.393
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1308098,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "d0eba1b316f9a7fb61c308b89aae49140d3e189d714a9070322ec1ea11c350b4",
+          "ok": true,
+          "run": 36,
+          "seconds": 14.763
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1703936,
+            "ranges": 25,
+            "resumed": 17,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "df0e768e646a4c59145205a36a3ce0786fb488a68400dd5ef926d3b3861dab3e",
+          "ok": true,
+          "run": 37,
+          "seconds": 16.738
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 1302854,
+            "ranges": 26,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "8b454b25bf1c862c9014fb1d19ca4d1bdd7d610654bbf703b048a02949344f35",
+          "ok": true,
+          "run": 38,
+          "seconds": 11.02
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 986950,
+            "ranges": 23,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "21a014e128da59eb82ead7e7c81930554accaf7862fd5e356ff25d29aa3923fe",
+          "ok": true,
+          "run": 39,
+          "seconds": 9.885
+        },
+        {
+          "bridge": {
+            "active": 4,
+            "bytes": 8388921,
+            "confirmed": 986950,
+            "ranges": 23,
+            "resumed": 18,
+            "sha256": "baf9b0b325671553c3388c59c74d15e598952fb6e428df6915d94963194a8e48"
+          },
+          "logSha256": "21a014e128da59eb82ead7e7c81930554accaf7862fd5e356ff25d29aa3923fe",
+          "ok": true,
+          "run": 40,
+          "seconds": 12.657
+        }
+      ],
+      "seconds": 375.589,
+      "started": "2026-12-14T17:48:51.852599+00:00",
+      "workers": 2,
+      "inputNames": [
+        "src-tauri/tauri.conf.json",
+        "tests/live-bridge.cjs",
+        "tests/package-lock.json",
+        "tests/package.json",
+        "tests/repeat.py",
+        "transfer-core/Cargo.lock",
+        "transfer-core/Cargo.toml",
+        "transfer-core/examples/ui_fixture.rs",
+        "transfer-core/src/files.rs",
+        "transfer-core/src/lib.rs",
+        "transfer-core/src/model.rs",
+        "transfer-core/src/schedule.rs",
+        "transfer-core/src/transfer.rs",
+        "transfer-core/src/transfer/http.rs",
+        "transfer-core/src/transfer/integrity.rs",
+        "transfer-core/src/transfer/rate.rs",
+        "transfer-core/tests/flight.rs",
+        "transfer-core/tests/segments.rs",
+        "transfer-core/tests/state.rs",
+        "transfer-core/tests/transfer.rs",
+        "ui/app.js",
+        "ui/assets/empty.svg",
+        "ui/assets/flux-128.png",
+        "ui/assets/flux-256.png",
+        "ui/assets/flux-32.png",
+        "ui/assets/flux-512.png",
+        "ui/assets/flux.ico",
+        "ui/assets/flux.svg",
+        "ui/assets/font-sources.txt",
+        "ui/assets/google-sans-flex.woff2",
+        "ui/assets/license-google-sans-flex.txt",
+        "ui/assets/license-material-symbols-rounded.txt",
+        "ui/assets/license-vazirmatn.txt",
+        "ui/assets/material-symbols-rounded.woff2",
+        "ui/assets/symbol-ligatures.txt",
+        "ui/assets/vazirmatn-fa.woff2",
+        "ui/atlas-data.json",
+        "ui/atlas-links.js",
+        "ui/atlas.css",
+        "ui/atlas.js",
+        "ui/dialogs.css",
+        "ui/dialogs.js",
+        "ui/expressive.css",
+        "ui/index.html",
+        "ui/telemetry.js",
+        "ui/theme.css"
+      ]
+    },
+    "package": {
+      "complete": true,
+      "count": 40,
+      "host": "Linux x86_64",
+      "inputSha256": "85d8dfb012c928a22fb10fe4704fe032f6503c06bc5a9a5e0329da91504846d7",
+      "passed": 40,
+      "phase": "package",
+      "results": [
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 1,
+          "seconds": 2.24
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 2,
+          "seconds": 2.345
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 3,
+          "seconds": 4.546
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 4,
+          "seconds": 1.892
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 5,
+          "seconds": 1.469
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 6,
+          "seconds": 1.369
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 7,
+          "seconds": 1.402
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 8,
+          "seconds": 1.41
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 9,
+          "seconds": 1.363
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 10,
+          "seconds": 1.458
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 11,
+          "seconds": 1.041
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 12,
+          "seconds": 1.401
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 13,
+          "seconds": 1.634
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 14,
+          "seconds": 1.861
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 15,
+          "seconds": 1.743
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 16,
+          "seconds": 2.217
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 17,
+          "seconds": 1.8
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 18,
+          "seconds": 1.768
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 19,
+          "seconds": 1.998
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 20,
+          "seconds": 1.528
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 21,
+          "seconds": 4.582
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 22,
+          "seconds": 2.185
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 23,
+          "seconds": 2.82
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 24,
+          "seconds": 3.839
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 25,
+          "seconds": 4.441
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 26,
+          "seconds": 3.096
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 27,
+          "seconds": 4.019
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 28,
+          "seconds": 2.57
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 29,
+          "seconds": 4.463
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 30,
+          "seconds": 4.824
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 31,
+          "seconds": 6.336
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 32,
+          "seconds": 2.349
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 33,
+          "seconds": 4.386
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 34,
+          "seconds": 2.941
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 35,
+          "seconds": 3.72
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 36,
+          "seconds": 2.021
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 37,
+          "seconds": 6.367
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 38,
+          "seconds": 4.504
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 39,
+          "seconds": 4.085
+        },
+        {
+          "logSha256": "3f29aba3f1726175efbc55dc5da3bea35ba8bc7787ed3c964aeee55dbacf6c45",
+          "ok": true,
+          "run": 40,
+          "seconds": 5.264
+        }
+      ],
+      "seconds": 59.587,
+      "started": "2026-12-14T17:52:43.922681+00:00",
+      "workers": 2,
+      "inputNames": [
+        "release/WebView2Loader.dll",
+        "release/bundle/nsis/FluxDesk_0.2.0_x64-setup.exe",
+        "release/fluxdesk.exe",
+        "src-tauri/tauri.conf.json",
+        "tests/repeat.py",
+        "tests/verify-installer.py",
+        "tests/verify-pe.py"
+      ]
+    }
+  }
+}

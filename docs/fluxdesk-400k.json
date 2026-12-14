@@ -1,0 +1,167 @@
+{
+  "architecture": "x86_64",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "distinctCases": 400000,
+  "executableSha256": "9a54ae6651e99fd1320d18c4ce17497424765344002d132321c41ccc5d6630cd",
+  "failedCases": 0,
+  "generatorSha256": {
+    "context.rs": "6a51407eca6b8aa8b5bdc22965019d6abd96faba85293086229e72612dcb6c2f",
+    "files.rs": "7a0a22dfffebe274aadede65b339f852f681b02564c7719773a89659ce18058b",
+    "http.rs": "ab578561bb750a96f1f757a0eff6b54d5d443f6eb8a46a2722282bea1471fe72",
+    "integrity.rs": "b72252c7e9d690476ea02c0cdb01a484fd511a268e7536c1e7ea96fc85ccceca",
+    "model.rs": "3a462cae01eda28fd6bd3b24dcfb885193c1158a0039e32352aea2df83dee973",
+    "plan.rs": "27de4ee3134d15dd8fc28a515191b6145e3b4c9b264c2d1dbb282dac5c9ee3b6",
+    "run.py": "b018407d5addae1386b8ecede53783c7264c0c6f0f138e700fe91c7d5d682638",
+    "schedule.rs": "8e88051e660bdf80a7c476c35d5c1628d70738cfeef4b97606a7285d1a441ae9"
+  },
+  "harnesses": 10,
+  "productionInputsUnchanged": true,
+  "productionSha256": {
+    "Cargo.lock": "d418aa24af1d5e541ba44aa5b227650660365b0033b6cccff54380245cb27aca",
+    "Cargo.toml": "a59b5c72828011d73f0e36111e6783924b7a85090b82b756c1ed5b9e5e2f9145",
+    "src/files.rs": "4730784010bbd37f3f1f6194a4a0b1cbc0f4dfd675a7dea81a31ebd6f721ab03",
+    "src/lib.rs": "151bf0bfc96db64b92c65580695915c4d495387135207007e3673251863fd3cd",
+    "src/model.rs": "2f077d4a9d7ba1ca7495af1987d4d1bb1f874e2d07c3ce8e3e4f985e0fce5a2d",
+    "src/schedule.rs": "901876130da547e991ea887b395c92d7749781849451ba18dbaa9833a6972d25",
+    "src/transfer.rs": "1609c73d2e1b0c05f50c517b40f0f7a5da609f9c7338b98fe8bceb1957c5fe92",
+    "src/transfer/http.rs": "5f9a7f97df238b5164ea002d495ec02967e4432a6fd4399af0e4f53b96cef394",
+    "src/transfer/integrity.rs": "489faca5c6b83d3a253756782b1340d98c53149fe38484ecce642512c5ca8aec",
+    "src/transfer/mirrors.rs": "d5b0d0fa56ccc8d3919a4d409dfbc0d8f851b039cb42147bbf86e6ec469700d7",
+    "src/transfer/output.rs": "484a8315a985cc9e61403543fd8dbf94614c2557237c97c873c20b5ddb3d5cf8",
+    "src/transfer/plan.rs": "4f7874df5ef910aad83b1f1ffa69fe4cdb388e605ce332da224716888abe5459",
+    "src/transfer/rate.rs": "8103c98e1a6a75c446396eea93f1d62584f0acd09269ada6d682857c2b790d58"
+  },
+  "profile": "release",
+  "runs": {
+    "arch": {
+      "distinctCases": 400000,
+      "failedCases": 0,
+      "families": {
+        "adaptive_coverage": {
+          "distinctCases": 40000,
+          "elapsedMs": 271,
+          "orderedInputSha256": "23257d89054466f1b284a5364bccf34cafeb19a99a048110821c78528355dc60"
+        },
+        "content_range": {
+          "distinctCases": 40000,
+          "elapsedMs": 146,
+          "orderedInputSha256": "d3a52ea838535ab271e1df190b7ff330048f617fa85b67ff1d784f52f92d8ec2"
+        },
+        "filename_policy": {
+          "distinctCases": 40000,
+          "elapsedMs": 1157,
+          "orderedInputSha256": "1fd9cf6f92cd81af0e464eb045e100c0501d171a13ac433536610bad84228df4"
+        },
+        "host_limits": {
+          "distinctCases": 40000,
+          "elapsedMs": 486,
+          "orderedInputSha256": "6303dfa83c84919424b49608a46483fe51e012f41416553d0b43b5f82bc6e786"
+        },
+        "mirror_identity": {
+          "distinctCases": 40000,
+          "elapsedMs": 791,
+          "orderedInputSha256": "59f38469f9f3c9669c3d605a1223d2ed444581096f30c4696ab83459fe37ecfd"
+        },
+        "overnight_calendar": {
+          "distinctCases": 40000,
+          "elapsedMs": 237,
+          "orderedInputSha256": "e59d4206a047cc44506f2d72e8432d7e72280489efcf707807dd36b145b477d5"
+        },
+        "queue_choice": {
+          "distinctCases": 40000,
+          "elapsedMs": 4492,
+          "orderedInputSha256": "26381a26e5fa6b08aacfffe43dea7b66be18b08a5e48c383d67caf056759500b"
+        },
+        "representation_digest": {
+          "distinctCases": 40000,
+          "elapsedMs": 97,
+          "orderedInputSha256": "fb390a61c6cc8e51f6c45b2ec60057b02b54f19c81b5627f90fe4573cb2c2a1a"
+        },
+        "resume_validator": {
+          "distinctCases": 40000,
+          "elapsedMs": 61,
+          "orderedInputSha256": "69e8e1b6d6adbf69396c0ef4d557d4aa1c7712b1586f36683ee4c37210c15728"
+        },
+        "saved_intervals": {
+          "distinctCases": 40000,
+          "elapsedMs": 492,
+          "orderedInputSha256": "5c56a5d1904aa8c0eddbc011f33d27951287078b2887d03b0de4159f71b1afba"
+        }
+      },
+      "loader": "ld.so (GNU libc) stable release version 2.44.",
+      "runtimeSha256": {
+        "ld-linux-x86-64.so.2": "2dcb0d5e2c3809af1b4dc9ed311d67d6d6541ace2519b36434797d2f20c14cb5",
+        "libc.so.6": "79e49ff45c40ad03f95b220a70eb80acf61f04b230711f8a94cec2db0dfe7b13",
+        "libgcc_s.so.1": "e618cb9c90c2eb3a1dad1cfea5b6c1eebcf2e799ad805976f4ae47bdd61c716a",
+        "libm.so.6": "c4ffbff821afaa0fdf871390db8b4e7dfed32a3f35b4fb5f66855009476971e8"
+      },
+      "scope": "Arch Linux userspace on host kernel; not a full guest OS or desktop",
+      "transcriptSha256": "8c52afab430d4089c814a8e5203bce0029090d15defa74c65a5e2294591d68d3",
+      "wallMs": 8261
+    },
+    "host": {
+      "distinctCases": 400000,
+      "failedCases": 0,
+      "families": {
+        "adaptive_coverage": {
+          "distinctCases": 40000,
+          "elapsedMs": 57,
+          "orderedInputSha256": "23257d89054466f1b284a5364bccf34cafeb19a99a048110821c78528355dc60"
+        },
+        "content_range": {
+          "distinctCases": 40000,
+          "elapsedMs": 74,
+          "orderedInputSha256": "d3a52ea838535ab271e1df190b7ff330048f617fa85b67ff1d784f52f92d8ec2"
+        },
+        "filename_policy": {
+          "distinctCases": 40000,
+          "elapsedMs": 475,
+          "orderedInputSha256": "1fd9cf6f92cd81af0e464eb045e100c0501d171a13ac433536610bad84228df4"
+        },
+        "host_limits": {
+          "distinctCases": 40000,
+          "elapsedMs": 831,
+          "orderedInputSha256": "6303dfa83c84919424b49608a46483fe51e012f41416553d0b43b5f82bc6e786"
+        },
+        "mirror_identity": {
+          "distinctCases": 40000,
+          "elapsedMs": 454,
+          "orderedInputSha256": "59f38469f9f3c9669c3d605a1223d2ed444581096f30c4696ab83459fe37ecfd"
+        },
+        "overnight_calendar": {
+          "distinctCases": 40000,
+          "elapsedMs": 759,
+          "orderedInputSha256": "e59d4206a047cc44506f2d72e8432d7e72280489efcf707807dd36b145b477d5"
+        },
+        "queue_choice": {
+          "distinctCases": 40000,
+          "elapsedMs": 1946,
+          "orderedInputSha256": "26381a26e5fa6b08aacfffe43dea7b66be18b08a5e48c383d67caf056759500b"
+        },
+        "representation_digest": {
+          "distinctCases": 40000,
+          "elapsedMs": 412,
+          "orderedInputSha256": "fb390a61c6cc8e51f6c45b2ec60057b02b54f19c81b5627f90fe4573cb2c2a1a"
+        },
+        "resume_validator": {
+          "distinctCases": 40000,
+          "elapsedMs": 66,
+          "orderedInputSha256": "69e8e1b6d6adbf69396c0ef4d557d4aa1c7712b1586f36683ee4c37210c15728"
+        },
+        "saved_intervals": {
+          "distinctCases": 40000,
+          "elapsedMs": 1252,
+          "orderedInputSha256": "5c56a5d1904aa8c0eddbc011f33d27951287078b2887d03b0de4159f71b1afba"
+        }
+      },
+      "system": "Debian GNU/Linux 13 (trixie)",
+      "transcriptSha256": "27ee71d2325b3847f078086edc9a7e59186cd288a42e46a5342abcf7d05965ac",
+      "wallMs": 6355
+    }
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "scope": "10 Rust property tests x 40,000 distinct input cases. Replays do not add cases. No GUI or end-to-end downloads.",
+  "status": "pass",
+  "version": "0.3.2",
+  "wallMsIncludingBuild": 36977
+}
