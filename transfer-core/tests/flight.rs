@@ -35,6 +35,7 @@ fn reference() -> &'static [u8] {
 #[derive(Clone, Copy, PartialEq)]
 enum Mode {
     Healthy,
+    RateLimitedFixture,
     CutOnce,
     WrongRange,
 }
@@ -180,8 +181,15 @@ fn serve(stream: TcpStream, stats: Arc<Stats>, mode: Mode, delay: Duration) -> s
         } else {
             "200 OK\r\n".into()
         };
-        write!(stream,"HTTP/1.1 {content_range}ETag: {TAG}\r\nContent-Type: application/octet-stream\r\nAccept-Ranges: bytes\r\nContent-Length: {n}\r\nConnection: keep-alive\r\n\r\n")?;
+        // Use a separate, non-pooled fixture mode for the aggregate rate
+        // check. HTTP connection reuse is covered by the other fixture modes.
+        let close = mode == Mode::RateLimitedFixture;
+        let connection = if close { "close" } else { "keep-alive" };
+        write!(stream,"HTTP/1.1 {content_range}ETag: {TAG}\r\nContent-Type: application/octet-stream\r\nAccept-Ranges: bytes\r\nContent-Length: {n}\r\nConnection: {connection}\r\n\r\n")?;
         if head {
+            if close {
+                return Ok(());
+            }
             continue;
         }
         let cut = mode == Mode::CutOnce && start > 0 && n > STEP && !stats.fault.swap(true, SeqCst);
@@ -195,6 +203,9 @@ fn serve(stream: TcpStream, stats: Arc<Stats>, mode: Mode, delay: Duration) -> s
             if cut {
                 return Ok(());
             }
+        }
+        if close {
+            return Ok(());
         }
     }
 }
@@ -360,16 +371,17 @@ fn shifted_range_never_publishes_wrong_data() {
 
 #[test]
 fn global_limit_still_applies_with_per_file_overrides() {
-    // Pace loopback bursts slightly; the simulated server still delivers
-    // much faster than the client's 4 MiB/s aggregate limit.
-    let f = Fixture::new(Mode::Healthy, 1);
+    // Use independent endpoints so this test proves the cap is shared by
+    // the engine, not by one server or its connection pool.
+    let first = Fixture::new(Mode::RateLimitedFixture, 8);
+    let second = Fixture::new(Mode::RateLimitedFixture, 8);
     let scratch = TempDir::new().unwrap();
     let e = open(scratch.path());
     e.save_settings(json!({"connections":4,"maxConcurrent":2,"speedLimitKB":4096}))
         .unwrap();
     let start_time = Instant::now();
-    let a = start(&e, &f.url, "first.bin", 8192);
-    let b = start(&e, &f.url, "second.bin", 0);
+    let a = start(&e, &first.url, "first.bin", 8192);
+    let b = start(&e, &second.url, "second.bin", 0);
     complete(&e, &a.id);
     complete(&e, &b.id);
     let elapsed = start_time.elapsed();
