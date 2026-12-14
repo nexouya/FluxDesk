@@ -4,7 +4,7 @@ pkgver=@VERSION@
 pkgrel=1
 pkgdesc='Desktop HTTP and HTTPS download manager with queues and resumable transfers'
 arch=('x86_64')
-license=('LicenseRef-Unknown' 'OFL-1.1' 'Apache-2.0')
+license=('AGPL-3.0-only' 'OFL-1.1' 'Apache-2.0')
 depends=('glibc' 'libgcc' 'glib2' 'gtk3' 'cairo' 'gdk-pixbuf2' 'pango' 'libx11'
          'libsoup3' 'webkit2gtk-4.1' 'libappindicator' 'hicolor-icon-theme'
          'desktop-file-utils')
@@ -61,5 +61,5 @@ package() {
   done
   install -Dm644 ui/assets/flux.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/fluxdesk.svg"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
-    "$srcdir/NOTICE" ui/assets/font-sources.txt ui/assets/license-*.txt
+    LICENSE "$srcdir/NOTICE" ui/assets/font-sources.txt ui/assets/license-*.txt
 }

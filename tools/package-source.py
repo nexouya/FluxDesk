@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRS = ["ui", "src-tauri", "transfer-core", "crates", "tests", "tools", "packaging", "docs", ".github/workflows"]
-TOP = ["Cargo.toml", "Cargo.lock", "package.json", "package-lock.json", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".gitignore"]
+TOP = ["Cargo.toml", "Cargo.lock", "package.json", "package-lock.json", "README.md", "README.fa.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".gitignore"]
 OMIT = {"target", "node_modules", "__pycache__", ".git", ".cache", ".xwin", "tmp", "artifacts", "playwright-report", "test-results", "gen"}
 DENIED_SUFFIXES = {".exe", ".msi", ".dll", ".ps1xml", ".zip", ".tgz", ".gz", ".log", ".pyc"}
 

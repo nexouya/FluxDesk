@@ -55,4 +55,8 @@ The 0.3.2 engine passed [400,000 distinct generated inputs](docs/fluxdesk-400k.j
 - `ui/`: bilingual, local desktop interface.
 - `packaging/arch/`: reproducible local package recipe.
 
-See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled assets. The project source has no open-source license declared. This repository is independent of other download managers with similar names.
+## License
+
+FluxDesk's original source code is licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). Bundled fonts, icons, and dependencies retain their respective licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+This project is independent of other download managers with similar names.

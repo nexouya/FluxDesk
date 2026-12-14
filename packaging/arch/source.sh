@@ -23,7 +23,7 @@ name=fluxdesk-$version
 # user profiles, local overrides, private credentials, or generated schemas.
 inputs=(src-tauri/{Cargo.toml,Cargo.lock,build.rs,tauri.conf.json,tauri.linux.conf.json}
         src-tauri/{capabilities,icons,permissions,src}
-        transfer-core/{Cargo.toml,Cargo.lock,examples,src,tests} ui)
+        transfer-core/{Cargo.toml,Cargo.lock,examples,src,tests} ui LICENSE)
 for item in "${inputs[@]}"; do
   [[ -e "$item" ]] || { printf 'Missing input: %s\n' "$item" >&2; exit 2; }
 done

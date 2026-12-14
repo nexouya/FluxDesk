@@ -1,4 +1,4 @@
-FluxDesk is a private application. The supplied project does not declare a
-redistribution license for its own source code or artwork. This local package
-does not grant any additional rights. The bundled fonts and icon font retain
-their respective licenses, included here with their original source notices.
+FluxDesk's original source is licensed under the GNU Affero General Public
+License v3.0 only (AGPL-3.0-only). See LICENSE in this directory for the full text.
+Bundled fonts and the icon font retain their own licenses. Their license texts
+and source notices are included separately.
