@@ -1,0 +1,57 @@
+name: Windows preview build
+
+# Packaging-only preview. For the native transfer test gate, use Build and release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 (MSVC / NSIS)
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Prepare the pinned CLI and verify the desktop contract
+        shell: pwsh
+        run: |
+          rustup target add x86_64-pc-windows-msvc
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm ci --prefix tests --ignore-scripts --no-fund --no-audit
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests/verify-desktop.py
+      - name: Build the unsigned NSIS installer
+        run: .\tests\node_modules\.bin\tauri.cmd build --ci --no-sign --target x86_64-pc-windows-msvc --bundles nsis -- --locked
+      - name: Verify and stage the Windows installer
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $root = 'src-tauri/target/x86_64-pc-windows-msvc/release'
+          $app = Join-Path $root 'fluxdesk.exe'
+          $setup = Join-Path $root "bundle/nsis/FluxDesk_${version}_x64-setup.exe"
+          if (!(Test-Path $setup)) { throw 'The expected NSIS installer is missing.' }
+          python tests/verify-pe.py $app
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $sevenZip = Join-Path $env:ProgramFiles '7-Zip/7z.exe'
+          & $sevenZip t $setup
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $setup dist/
+          $hash = (Get-FileHash -Algorithm SHA256 $setup).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $setup -Leaf)" | Set-Content -Encoding ascii dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: FluxDesk-windows-x64-preview
+          path: dist/
+          if-no-files-found: error
