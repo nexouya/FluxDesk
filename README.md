@@ -14,6 +14,10 @@ FluxDesk is a desktop download manager for HTTP and HTTPS. Arch Linux x86_64 is 
 | Verification | Range validation and optional SHA-256 verification. An integrity failure does not publish a completed file. |
 | Queue and desktop | Queues, scheduling while the app is running, global and per-file rate limits, independent progress windows, and an English/Persian interface. |
 
+## Downloads
+
+Get the Windows x64 installer, Arch Linux x86_64 package and checksums from [GitHub Releases](https://github.com/nexouya/XDM/releases). The binaries are unsigned.
+
 ## Build and install
 
 ### Arch Linux x86_64
