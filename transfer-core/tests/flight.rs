@@ -106,8 +106,10 @@ impl Drop for Fixture {
 }
 
 fn serve(stream: TcpStream, stats: Arc<Stats>, mode: Mode, delay: Duration) -> std::io::Result<()> {
-    stream.set_read_timeout(Some(Duration::from_secs(3)))?;
-    stream.set_write_timeout(Some(Duration::from_secs(4)))?;
+    // A throttled client can leave a response or a pooled connection idle for
+    // several scheduler ticks, especially on a busy Windows CI runner.
+    stream.set_read_timeout(Some(Duration::from_secs(15)))?;
+    stream.set_write_timeout(Some(Duration::from_secs(15)))?;
     stream.set_nodelay(true)?;
     let mut reader = BufReader::new(stream);
     loop {
@@ -185,7 +187,9 @@ fn serve(stream: TcpStream, stats: Arc<Stats>, mode: Mode, delay: Duration) -> s
         let cut = mode == Mode::CutOnce && start > 0 && n > STEP && !stats.fault.swap(true, SeqCst);
         let from = if wrong { start - 1 } else { start };
         for chunk in reference()[from..from + n].chunks(STEP) {
-            thread::sleep(delay);
+            if !delay.is_zero() {
+                thread::sleep(delay);
+            }
             stream.write_all(chunk)?;
             stats.delivered.fetch_add(chunk.len(), SeqCst);
             if cut {
@@ -356,7 +360,9 @@ fn shifted_range_never_publishes_wrong_data() {
 
 #[test]
 fn global_limit_still_applies_with_per_file_overrides() {
-    let f = Fixture::new(Mode::Healthy, 0);
+    // Pace loopback bursts slightly; the simulated server still delivers
+    // much faster than the client's 4 MiB/s aggregate limit.
+    let f = Fixture::new(Mode::Healthy, 1);
     let scratch = TempDir::new().unwrap();
     let e = open(scratch.path());
     e.save_settings(json!({"connections":4,"maxConcurrent":2,"speedLimitKB":4096}))

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="t d">
-<title id="t">XDM / FluxDesk</title><desc id="d">XDM is the repository for the FluxDesk desktop download manager.</desc>
+<title id="t">FluxDesk</title><desc id="d">FluxDesk: a native desktop download manager for Arch Linux and Windows.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121820"/><stop offset="1" stop-color="#090d13"/></linearGradient><linearGradient id="line"><stop stop-color="#69e8c2"/><stop offset="1" stop-color="#86abff" stop-opacity=".06"/></linearGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#a2bccd" stroke-opacity=".09"/></pattern></defs>
 <rect width="1200" height="340" rx="26" fill="url(#bg)"/><rect x="1" y="1" width="1198" height="338" rx="25" fill="none" stroke="#293747"/>
 <path d="M673 1h501a25 25 0 0 1 25 25v288a25 25 0 0 1-25 25H673Z" fill="url(#grid)"/>
 <path d="M659 272H720L792 200H849L926 123H1000" fill="none" stroke="url(#line)" stroke-width="2"/>
 <path d="M733 289H804L854 238H926L1010 154H1103" fill="none" stroke="#69e8c2" stroke-opacity=".2"/>
 <circle cx="926" cy="123" r="5" fill="#69e8c2"/><circle cx="1010" cy="154" r="4" fill="#86abff"/>
-<rect x="61" y="53" width="108" height="33" rx="16.5" fill="#19332f" stroke="#2e5a50"/>
-<text x="80" y="75" fill="#9af1d7" font-family="monospace" font-size="14">FLUXDESK</text>
-<text x="56" y="195" fill="#edf4f9" font-family="system-ui,sans-serif" font-weight="800" font-size="118" letter-spacing="-4">XDM</text>
+<rect x="61" y="53" width="142" height="33" rx="16.5" fill="#19332f" stroke="#2e5a50"/>
+<text x="80" y="75" fill="#9af1d7" font-family="monospace" font-size="14">DOWNLOAD MANAGER</text>
+<text x="56" y="195" fill="#edf4f9" font-family="system-ui,sans-serif" font-weight="800" font-size="108" letter-spacing="-4">FluxDesk</text>
 <text x="65" y="256" fill="#b6c7d4" font-family="system-ui,sans-serif" font-size="24">A native desktop download manager</text>
 <text x="65" y="289" fill="#8ed0be" font-family="monospace" font-size="13" letter-spacing="2">ARCH LINUX · WINDOWS · RUST + TAURI</text>
 </svg>

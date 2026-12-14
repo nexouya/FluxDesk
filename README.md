@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="docs/assets/banner.svg" width="100%" alt="XDM: FluxDesk desktop download manager">
+  <img src="docs/assets/banner.svg" width="100%" alt="FluxDesk desktop download manager">
   <p><strong>English</strong> · <a href="README.fa.md">فارسی</a></p>
 </div>
 
-FluxDesk is a desktop download manager for HTTP and HTTPS. Arch Linux x86_64 is the primary Linux target; Windows x64 is supported by the same Rust transfer engine. XDM is the repository name; the installed app and command are named FluxDesk and `fluxdesk`.
+FluxDesk is a desktop download manager for HTTP and HTTPS. Arch Linux x86_64 is the primary Linux target; Windows x64 is supported by the same Rust transfer engine. Run the installed app with `fluxdesk`.
 
 ## What it does
 
@@ -16,7 +16,7 @@ FluxDesk is a desktop download manager for HTTP and HTTPS. Arch Linux x86_64 is 
 
 ## Downloads
 
-Get the Windows x64 installer, Arch Linux x86_64 package and checksums from [GitHub Releases](https://github.com/nexouya/XDM/releases). The binaries are unsigned.
+Get the Windows x64 installer, Arch Linux x86_64 package and checksums from [GitHub Releases](https://github.com/nexouya/FluxDesk/releases). The binaries are unsigned.
 
 ## Build and install
 

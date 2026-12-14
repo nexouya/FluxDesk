@@ -83,7 +83,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tests/verify-desktop.py
       - name: Run native transfer tests
-        run: cargo test --locked --target x86_64-pc-windows-msvc --manifest-path transfer-core/Cargo.toml --lib --tests
+        run: cargo test --locked --target x86_64-pc-windows-msvc --manifest-path transfer-core/Cargo.toml --lib --tests -- --test-threads=1
       - name: Build the unsigned NSIS installer
         run: .\tests\node_modules\.bin\tauri.cmd build --ci --no-sign --target x86_64-pc-windows-msvc --bundles nsis -- --locked
       - name: Verify and stage the Windows installer
